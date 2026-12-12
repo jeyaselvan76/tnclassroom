@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMMS Full Test Series (SAT & MAT) | TN Classroom</title>
+    <script src="/tailwind.js" onerror="this.onerror=null;this.src='https://cdn.tailwindcss.com';"></script>
+    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
+
+    <style>
+        /* Self-contained offline & slow-network CSS fallbacks */
+        *, ::before, ::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .hidden { display: none !important; }
+        .tamil-fix { font-family: 'Segoe UI', 'Latha', sans-serif !important; }
+
+        /* Navbar Dropdown Support */
+        .dropdown-menu { z-index: 50 !important; pointer-events: none; }
+        .dropdown-active { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; z-index: 50 !important; pointer-events: auto !important; }
+
+        /* Fallback Grid & Card System when Tailwind is offline */
+        .fallback-container { max-width: 960px; margin: 0 auto; padding: 16px; }
+        .fallback-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 14px;
+        }
+        @media (min-width: 640px) {
+            .fallback-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 900px) {
+            .fallback-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        .test-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .test-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(15, 23, 42, 0.08);
+        }
+        .tab-active {
+            background-color: #0f766e !important;
+            color: #ffffff !important;
+            border-color: #0f766e !important;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col bg-slate-50">
+
+    <!-- Shared Site Navbar -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="fallback-container flex-grow max-w-5xl w-full mx-auto px-4 py-6 md:py-10 space-y-6 pb-20">
+
+        <!-- Back & Header Card -->
+        <div class="bg-white border border-slate-200/80 rounded-3xl p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <a href="/" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black transition">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </a>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black uppercase tracking-widest">
+                    NMMS SAT &amp; MAT Series
+                </span>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-black text-slate-900 tracking-tight">NMMS Full Test Series</h1>
+                    <p class="text-xs md:text-sm text-slate-500 mt-1 leading-relaxed">
+                        Practice full-length SAT &amp; MAT tests by Test Code. Select a test card below to launch the online MCQ exam portal.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats Strip -->
+            <div class="grid grid-cols-3 gap-2.5 mt-5 pt-4 border-t border-slate-100 text-center">
+                <div class="bg-slate-50 rounded-2xl p-2.5 border border-slate-100">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase">Total Tests</p>
+                    <p id="count-all" class="text-lg font-black text-slate-800">0</p>
+                </div>
+                <div class="bg-blue-50/60 rounded-2xl p-2.5 border border-blue-100">
+                    <p class="text-[10px] font-bold text-blue-600 uppercase">SAT Tests</p>
+                    <p id="count-sat" class="text-lg font-black text-blue-800">0</p>
+                </div>
+                <div class="bg-purple-50/60 rounded-2xl p-2.5 border border-purple-100">
+                    <p class="text-[10px] font-bold text-purple-600 uppercase">MAT Tests</p>
+                    <p id="count-mat" class="text-lg font-black text-purple-800">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs & Search Controls -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2" role="tablist">
+                <button type="button" onclick="setStreamFilter('ALL', this)" class="filter-btn tab-active flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-black text-xs uppercase tracking-wider transition">
+                    All Tests
+                </button>
+                <button type="button" onclick="setStreamFilter('SAT', this)" class="filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-black text-xs uppercase tracking-wider transition">
+                    <i class="fa-solid fa-chart-pie mr-1"></i> SAT
+                </button>
+                <button type="button" onclick="setStreamFilter('MAT', this)" class="filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-black text-xs uppercase tracking-wider transition">
+                    <i class="fa-solid fa-brain mr-1"></i> MAT
+                </button>
+            </div>
+
+            <div class="relative flex-grow sm:max-w-xs">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input type="text" id="searchInput" oninput="renderTests()" placeholder="Search Test Code (e.g. 101, SAT1)..." class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 placeholder-slate-400 outline-none focus:border-teal-600">
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading-box" class="bg-white border border-slate-200 rounded-3xl p-10 text-center shadow-sm">
+            <div class="inline-block w-8 h-8 border-4 border-teal-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <p class="text-xs font-black text-slate-600 uppercase tracking-widest">Loading Full Test Series...</p>
+        </div>
+
+        <!-- Error / Empty State -->
+        <div id="status-box" class="hidden bg-white border border-slate-200 rounded-3xl p-8 text-center shadow-sm space-y-3">
+            <div class="text-3xl text-amber-500"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <h3 id="status-title" class="text-base font-black text-slate-800">No Tests Available</h3>
+            <p id="status-desc" class="text-xs text-slate-500 max-w-md mx-auto">Please check your internet connection or try refreshing the page.</p>
+            <button onclick="fetchFullTestSeries()" class="px-5 py-2.5 bg-teal-700 text-white rounded-xl text-xs font-black uppercase tracking-wider">Retry</button>
+        </div>
+
+        <!-- Test Cards Grid -->
+        <div id="tests-grid" class="fallback-grid hidden"></div>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-6 text-center text-xs mt-auto">
+        <p>&copy; 2026 tnclassroom.com | NMMS Full Test Series Portal</p>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // GOOGLE SHEET CMS CONFIGURATION
+        // Columns expected: SNo | Test Category | Test Code | MCQ Link
+        // =====================================================================
+        const CONFIG = {
+            SHEET_ID: "YOUR_GOOGLE_SHEET_ID_HERE",   // <-- Replace with your Google Sheet ID
+            SHEET_NAME: "Sheet1",                    // <-- Replace with exact tab name if different
+            DEFAULT_MCQ_BASE: "https://nmmsmcq.tnclassroom.com/?id="
+        };
+
+        let allTests = [];
+        let activeFilter = "ALL";
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function setStreamFilter(stream, btnEl) {
+            activeFilter = stream;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('tab-active'));
+            if (btnEl) btnEl.classList.add('tab-active');
+            renderTests();
+        }
+
+        function getStreamType(category) {
+            const upper = String(category || "").toUpperCase();
+            if (upper.includes("SAT")) return "SAT";
+            if (upper.includes("MAT")) return "MAT";
+            return "OTHER";
+        }
+
+        function resolveTestUrl(row) {
+            const rawLink = (row.mcqLink || "").trim();
+            if (rawLink && (rawLink.startsWith("http://") || rawLink.startsWith("https://") || rawLink.startsWith("/"))) {
+                return rawLink;
+            }
+            const code = (row.testCode || row.testCategory || "").trim();
+            return `${CONFIG.DEFAULT_MCQ_BASE}${encodeURIComponent(code)}`;
+        }
+
+        function updateCounters() {
+            const satCount = allTests.filter(t => getStreamType(t.testCategory) === "SAT").length;
+            const matCount = allTests.filter(t => getStreamType(t.testCategory) === "MAT").length;
+            document.getElementById('count-all').innerText = allTests.length;
+            document.getElementById('count-sat').innerText = satCount;
+            document.getElementById('count-mat').innerText = matCount;
+        }
+
+        function renderTests() {
+            const grid = document.getElementById('tests-grid');
+            const statusBox = document.getElementById('status-box');
+            const queryText = (document.getElementById('searchInput').value || "").trim().toLowerCase();
+
+            const filtered = allTests.filter(item => {
+                const stream = getStreamType(item.testCategory);
+                if (activeFilter !== "ALL" && stream !== activeFilter) return false;
+                if (queryText) {
+                    const hay = `${item.sNo} ${item.testCategory} ${item.testCode}`.toLowerCase();
+                    if (!hay.includes(queryText)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                statusBox.classList.remove('hidden');
+                document.getElementById('status-title').innerText = "No Matching Tests Found";
+                document.getElementById('status-desc').innerText = "Try switching the SAT/MAT tab or clearing your search box.";
+                return;
+            }
+
+            statusBox.classList.add('hidden');
+            grid.classList.remove('hidden');
+            grid.innerHTML = "";
+
+            filtered.forEach(item => {
+                const stream = getStreamType(item.testCategory);
+                const isSat = stream === "SAT";
+                const isMat = stream === "MAT";
+
+                const badgeClass = isSat
+                    ? "bg-blue-50 text-blue-700 border-blue-200"
+                    : isMat
+                        ? "bg-purple-50 text-purple-700 border-purple-200"
+                        : "bg-teal-50 text-teal-700 border-teal-200";
+
+                const borderAccent = isSat
+                    ? "border-l-4 border-l-blue-500"
+                    : isMat
+                        ? "border-l-4 border-l-purple-500"
+                        : "border-l-4 border-l-teal-600";
+
+                const iconClass = isSat ? "fa-chart-pie" : isMat ? "fa-brain" : "fa-file-circle-check";
+                const targetUrl = resolveTestUrl(item);
+
+                const card = document.createElement('div');
+                card.className = `test-card ${borderAccent}`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-black uppercase tracking-wider ${badgeClass}">
+                                <i class="fa-solid ${iconClass} mr-1"></i> ${escapeHTML(stream === "OTHER" ? "FULL TEST" : stream)}
+                            </span>
+                            <span class="text-[11px] font-mono font-black text-slate-400">#${escapeHTML(item.sNo || "-")}</span>
+                        </div>
+
+                        <h2 class="text-lg font-black text-slate-900 tracking-tight mb-1">
+                            ${escapeHTML(item.testCategory)}
+                        </h2>
+
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-bold mb-4">
+                            <span class="text-slate-400">Test Code:</span>
+                            <span>${escapeHTML(item.testCode)}</span>
+                        </div>
+                    </div>
+
+                    <a href="${escapeHTML(targetUrl)}" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white font-black text-xs uppercase tracking-wider transition shadow-sm">
+                        <i class="fa-solid fa-play"></i> Start Test
+                    </a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function parseGvizRows(response) {
+            const table = response && response.table;
+            if (!table || !table.rows) return [];
+
+            const cols = (table.cols || []).map(c => (c.label || "").trim().toLowerCase());
+            const idxSNo = cols.findIndex(c => c === "sno" || c === "s.no" || c === "sl no");
+            const idxCat = cols.findIndex(c => c.includes("category"));
+            const idxCode = cols.findIndex(c => c.includes("code"));
+            const idxLink = cols.findIndex(c => c.includes("link") || c.includes("url"));
+
+            const parsed = [];
+            table.rows.forEach((r, rowIndex) => {
+                const cells = r.c || [];
+                const val = (i) => {
+                    if (i < 0 || !cells[i]) return "";
+                    return (cells[i].f !== undefined && cells[i].f !== null)
+                        ? String(cells[i].f).trim()
+                        : (cells[i].v !== undefined && cells[i].v !== null ? String(cells[i].v).trim() : "");
+                };
+
+                const sNo = val(idxSNo >= 0 ? idxSNo : 0) || String(rowIndex + 1);
+                const testCategory = val(idxCat >= 0 ? idxCat : 1);
+                const testCode = val(idxCode >= 0 ? idxCode : 2);
+                const mcqLink = val(idxLink >= 0 ? idxLink : 3);
+
+                // Skip header row if gviz treated row 1 as data
+                if (testCategory.toLowerCase() === "test category" || testCode.toLowerCase() === "test code") return;
+                if (!testCategory && !testCode) return;
+
+                parsed.push({ sNo, testCategory, testCode, mcqLink });
+            });
+
+            return parsed;
+        }
+
+        function fetchFullTestSeries() {
+            const loadingBox = document.getElementById('loading-box');
+            const statusBox = document.getElementById('status-box');
+            const grid = document.getElementById('tests-grid');
+            const cacheKey = `nmms_full_test_series_${CONFIG.SHEET_ID}_${CONFIG.SHEET_NAME}`;
+
+            loadingBox.classList.remove('hidden');
+            statusBox.classList.add('hidden');
+            grid.classList.add('hidden');
+
+            // Fallback sample rows if SHEET_ID has not been pasted yet
+            if (!CONFIG.SHEET_ID || CONFIG.SHEET_ID === "YOUR_GOOGLE_SHEET_ID_HERE") {
+                allTests = [
+                    { sNo: "1", testCategory: "SAT1", testCode: "101", mcqLink: "" },
+                    { sNo: "2", testCategory: "MAT1", testCode: "102", mcqLink: "" },
+                    { sNo: "3", testCategory: "SAT2", testCode: "103", mcqLink: "" },
+                    { sNo: "4", testCategory: "MAT2", testCode: "104", mcqLink: "" }
+                ];
+                loadingBox.classList.add('hidden');
+                updateCounters();
+                renderTests();
+                return;
+            }
+
+            const callbackName = "gvizFullTestCb_" + Date.now();
+            const oldScript = document.getElementById("gviz-jsonp-script");
+            if (oldScript) oldScript.remove();
+
+            let settled = false;
+            const timeoutId = setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                delete window[callbackName];
+                const cached = localStorage.getItem(cacheKey);
+                loadingBox.classList.add('hidden');
+                if (cached) {
+                    allTests = JSON.parse(cached);
+                    updateCounters();
+                    renderTests();
+                } else {
+                    statusBox.classList.remove('hidden');
+                    document.getElementById('status-title').innerText = "Connection Timed Out";
+                    document.getElementById('status-desc').innerText = "Unable to reach Google Sheets right now. Please check your network and retry.";
+                }
+            }, 10000);
+
+            window[callbackName] = function(response) {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timeoutId);
+                delete window[callbackName];
+
+                loadingBox.classList.add('hidden');
+                allTests = parseGvizRows(response);
+
+                if (allTests.length > 0) {
+                    try { localStorage.setItem(cacheKey, JSON.stringify(allTests)); } catch (_) {}
+                    updateCounters();
+                    renderTests();
+                } else {
+                    statusBox.classList.remove('hidden');
+                    document.getElementById('status-title').innerText = "No Tests Found in Sheet";
+                    document.getElementById('status-desc').innerText = "Verify that the Google Sheet is shared as 'Anyone with the link can view' and contains test rows.";
+                }
+            };
+
+            const script = document.createElement("script");
+            script.id = "gviz-jsonp-script";
+            const sheetParam = encodeURIComponent(CONFIG.SHEET_NAME);
+            const tqx = encodeURIComponent(`out:json;responseHandler:${callbackName}`);
+            script.src = `https://docs.google.com/spreadsheets/d/${CONFIG.SHEET_ID}/gviz/tq?sheet=${sheetParam}&tqx=${tqx}`;
+            script.onerror = function() {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timeoutId);
+                delete window[callbackName];
+                const cached = localStorage.getItem(cacheKey);
+                loadingBox.classList.add('hidden');
+                if (cached) {
+                    allTests = JSON.parse(cached);
+                    updateCounters();
+                    renderTests();
+                } else {
+                    statusBox.classList.remove('hidden');
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        // Shared Site Navbar Loader (supports root /navbar.html)
+        async function loadSharedSiteNavbar() {
+            try {
+                const res = await fetch(`/navbar.html?v=${Date.now()}`);
+                if (res.ok) {
+                    document.getElementById('navbar-placeholder').innerHTML = await res.text();
+                    document.addEventListener('click', () => {
+                        document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+                        document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+                    });
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        window.toggleNavigationMenu = (event, id) => {
+            event.stopPropagation();
+            const menu = document.getElementById(id);
+            if (!menu) return;
+            if (id.includes('mobile-')) {
+                const isHidden = menu.classList.contains('hidden');
+                document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+                if (isHidden) menu.classList.remove('hidden');
+            } else {
+                const isOpen = menu.classList.contains('dropdown-active');
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+                if (!isOpen) menu.classList.add('dropdown-active');
+            }
+        };
+
+        window.toggleMobileMenu = (open) => {
+            const d = document.getElementById('mobile-drawer');
+            const c = document.getElementById('drawer-content');
+            if (!d || !c) return;
+            if (open) { d.classList.remove('invisible'); setTimeout(() => c.classList.remove('translate-x-full'), 10); }
+            else { c.classList.add('translate-x-full'); setTimeout(() => d.classList.add('invisible'), 300); }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSharedSiteNavbar();
+            fetchFullTestSeries();
+        });
+    </script>
+</body>
+</html>

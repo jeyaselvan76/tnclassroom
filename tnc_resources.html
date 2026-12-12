@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNTET Resources | TNClassroom</title>
+
+    <!-- Local Root Tailwind first + CDN fallback -->
+    <script src="/tailwind.js"></script>
+    <script>
+      if (!window.tailwind) {
+        document.write('<script src="https://tnclassroom.com/tailwind.js"><\/script>');
+      }
+    </script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function() {
+        if (!window.tailwind) {
+          var s = document.createElement('script');
+          s.src = 'https://cdn.tailwindcss.com';
+          document.head.appendChild(s);
+        }
+      });
+    </script>
+
+    <!-- Local Root Font Awesome + CDN fallback -->
+    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CRITICAL FALLBACKS: Guarantees clean layout even if Tailwind/CDNs fail on older iPads or slow networks */
+        .hidden { display: none !important; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        a { text-decoration: none; }
+
+        /* Header & Hero Fallbacks */
+        header.site-header {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .header-inner {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .brand-box {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-banner {
+            background: linear-gradient(to bottom, #1e3a8a, #172554);
+            color: #ffffff;
+            padding: 2.5rem 1rem;
+            text-align: center;
+        }
+        main.main-wrap {
+            flex-grow: 1;
+            max-width: 80rem;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Tabs & Filter Bar Fallbacks */
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            background: #ffffff;
+            padding: 0.375rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            flex: 1 1 240px;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .tab-active { background: #1e3a8a; color: #ffffff; }
+        .tab-inactive { background: #f8fafc; color: #475569; }
+
+        .filter-bar {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        .filter-bar input, .filter-bar select {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 0.6rem 0.9rem;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+        .filter-bar input { padding-left: 2.25rem; width: 100%; max-width: 24rem; }
+
+        /* Responsive Cards Grid Fallback */
+        #cardsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+        .res-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+        .res-card-top { padding: 1.25rem; border-bottom: 1px solid #f1f5f9; }
+        .res-card-bottom { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+        .res-badge-primary {
+            background: #1e3a8a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+        .res-badge-year {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.5rem;
+            display: inline-block;
+        }
+        .res-primary-btn {
+            width: 100%;
+            background: #1e3a8a;
+            color: #ffffff !important;
+            padding: 0.65rem 1rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-align: center;
+        }
+        .res-sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        .res-disabled-btn {
+            background: #f8fafc;
+            color: #94a3b8;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 0.75rem;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- HEADER NAVIGATION -->
+    <header class="site-header bg-[#1e3a8a] text-white shadow-md sticky top-0 z-40">
+        <div class="header-inner max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <a href="https://tnclassroom.com" class="flex items-center gap-2" style="display:flex;align-items:center;gap:0.5rem;color:#fff;">
+                    <div class="brand-box w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black text-xl shadow-inner">
+                        TN
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-black tracking-tight uppercase" style="margin:0;font-size:1.1rem;font-weight:900;color:#fff;">TNClassroom</h1>
+                        <p class="text-[11px] text-cyan-300 font-semibold tracking-wide" style="margin:0;font-size:11px;color:#67e8f9;">TNTET Resources</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="flex items-center gap-3 text-xs" style="display:flex;align-items:center;gap:0.75rem;font-size:12px;">
+                <a href="https://tnclassroom.com" class="text-slate-200 hover:text-white font-semibold transition px-3 py-1.5 rounded-lg hover:bg-blue-800" style="color:#e2e8f0;">Home</a>
+                <span class="text-slate-400">/</span>
+                <span id="breadcrumbText" class="text-cyan-300 font-bold" style="color:#67e8f9;font-weight:700;">Previous Year Question Papers</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-banner bg-gradient-to-b from-[#1e3a8a] to-[#172554] text-white py-10 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-3" style="max-width:56rem;margin:0 auto;">
+            <span class="bg-blue-500/30 text-cyan-300 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-cyan-400/30" style="display:inline-block;padding:0.25rem 0.75rem;border-radius:999px;background:rgba(59,130,246,0.3);color:#67e8f9;font-size:11px;font-weight:700;">
+                Exam Preparation Archive
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" style="margin:0.75rem 0 0.5rem 0;font-size:1.85rem;font-weight:800;">
+                TNTET Resources
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-medium" style="margin:0 auto;color:#cbd5e1;font-size:0.9rem;max-width:42rem;">
+                Access official question papers, model keys, syllabus notes, and session support materials (PDFs &amp; Google Slides) for Tamil Nadu Teacher Eligibility Test candidates.
+            </p>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT & FILTER CONTROLS -->
+    <main class="main-wrap flex-grow max-w-7xl w-full mx-auto px-4 py-8 space-y-6">
+
+        <!-- 2 PRIMARY TABS SWITCHER -->
+        <div class="tab-bar flex flex-col sm:flex-row bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/70 gap-2">
+            <button type="button" onclick="switchTab('pyq')" id="tab-pyq" class="tab-btn tab-active flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-[#1e3a8a] text-white shadow-sm flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-file-lines text-cyan-300"></i> Previous Year Question Papers
+            </button>
+            <button type="button" onclick="switchTab('materials')" id="tab-materials" class="tab-btn tab-inactive flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-slate-50 text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-book-bookmark text-amber-500"></i> Additional Support Materials
+            </button>
+        </div>
+
+        <!-- FILTER & SEARCH BAR -->
+        <div class="filter-bar bg-white p-4 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="relative w-full md:w-96" style="position:relative;flex:1 1 260px;">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm" style="position:absolute;left:0.85rem;top:0.75rem;color:#94a3b8;"></i>
+                <input type="text" id="searchInput" oninput="renderCards()" placeholder="Search by topic, subject, paper or year..."
+                       class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+            </div>
+
+            <div class="flex flex-wrap gap-2 w-full md:w-auto" style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+                <select id="yearFilter" onchange="renderCards()" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <option value="ALL">All Years / Sessions</option>
+                    <option value="2026">Year 2026</option>
+                    <option value="2025">Year 2025</option>
+                    <option value="2023">Year 2023</option>
+                    <option value="2022">Year 2022</option>
+                    <option value="2013">Year 2013</option>
+                    <option value="2012">Year 2012</option>
+                </select>
+
+                <select id="subjectFilter" onchange="renderCards()" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <option value="ALL">All Subjects</option>
+                    <option value="SOCIAL">Social Science</option>
+                    <option value="MATHS">Mathematics &amp; Science</option>
+                    <option value="SCIENCE">Science</option>
+                    <option value="PSYCHOLOGY">Psychology / Pedagogy</option>
+                    <option value="TAMIL">Tamil</option>
+                    <option value="ENGLISH">English</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- DIAGNOSTIC BANNER -->
+        <div id="sheetErrorBanner" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl text-xs font-semibold flex items-center justify-between gap-2">
+            <span id="sheetErrorText"></span>
+            <button type="button" onclick="document.getElementById('sheetErrorBanner').classList.add('hidden')" class="text-amber-700 font-black">✕</button>
+        </div>
+
+        <!-- STATS / COUNT INDICATOR -->
+        <div class="flex items-center justify-between px-1" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider" style="margin:0;font-size:12px;font-weight:700;color:#64748b;">
+                Showing <span id="papersCount" class="text-blue-900 font-black" style="color:#1e3a8a;font-weight:900;">0</span> Items
+            </p>
+            <div id="loadingStatus" class="hidden text-xs font-semibold text-blue-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Syncing sheet data...
+            </div>
+        </div>
+
+        <!-- CARDS GRID CONTAINER -->
+        <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200/80">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-300 mb-3"></i>
+            <p class="text-slate-600 font-bold text-sm">No items found matching your filters.</p>
+            <button type="button" onclick="resetFilters()" class="mt-3 text-xs text-blue-600 font-black hover:underline">Reset Filters</button>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 font-medium" style="background:#fff;border-top:1px solid #e2e8f0;padding:1.5rem;text-align:center;font-size:12px;color:#64748b;">
+        <p style="margin:0;">© 2026 <a href="https://tnclassroom.com" class="font-bold text-[#1e3a8a] hover:underline" style="color:#1e3a8a;font-weight:700;">TNClassroom</a>. Dedicated to TNTET Aspirants.</p>
+    </footer>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        let currentTab = 'pyq';
+
+        // 1. Previous Year Question Papers Google Sheet ("previous year qp-data")
+        const PYQ_SHEET_ID = "1DLIZoanexNzyxRqQ6_YKNrwdxjMKZBnjA5eS2tLXwZg";
+        const PYQ_SHEET_TAB = ""; // Leave blank to read the first/default tab automatically
+
+        // 2. Additional Support Materials Google Sheet
+        const GOOGLE_SHEET_ID = "1N-ip3GPEpffRxlBqNFUsMeTJhj5cYMwCOROFwf-09DU";
+        const GOOGLE_SHEET_TAB = ""; // Leave blank to read the first/default tab automatically
+
+        // Fallback PYQ Dataset (all 12 rows pre-loaded so it works instantly even offline)
+        let pyqData = [
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2026", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1TBX_yKefXVh8tlQzwx-E018uCq2YHjeo/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2026", subCategory: "SOCIAL SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1LZK-5YLOxSV_D7iTB6B3JVYILowWgXGF/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2025", subCategory: "SOCIAL SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1m0R80HT7pTGk87XWsfAZ24Ev9luD3WOe/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2025", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1mcs7SglPFTXcey2_SMtKWMv19qnHWTm9/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2023", subCategory: "SOCIAL SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1tCPoC8KeYqOzsBJ1mDWWowoRvdmWVFTb/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2023", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1icz6drxx3cUvvFSjHQAvxTV1bqw5SLmM/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET1", category: "TNTET", title: "PAPER 1", year: "2026", subCategory: "TAMIL", questionPaperUrl: "https://drive.google.com/file/d/13GY7SnuMwBOo3GkXPVqMS4-LUKacLMb7/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET1", category: "TNTET", title: "PAPER 1", year: "2022", subCategory: "TAMIL", questionPaperUrl: "https://drive.google.com/file/d/1ADpuJ8iZcnIZpqueYbenZca4jSXuOtEG/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET1", category: "TNTET", title: "PAPER 1", year: "2022", subCategory: "TAMIL", questionPaperUrl: "https://drive.google.com/file/d/1DLui1yRVAGy1wmnSBslm1TGlzGOZfVsz/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2012", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1sm1rBMkiBSs1qhNMMheXHDiEXpX8pshU/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2013", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1FdTBuiKKTTBViawCSkt6BbB5lqo4TUNK/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" },
+            { id: "TET2", category: "TNTET", title: "PAPER 2", year: "2023", subCategory: "MATHS & SCIENCE", questionPaperUrl: "https://drive.google.com/file/d/1VhBC0LAg_A63wThsycXQdFVJAinwZ6Zl/view?usp=sharing", answerKeyUrl: "", hasInteractiveTest: false, interactiveTestUrl: "", createdAt: "22/10/26" }
+        ];
+
+        let supportMaterialsData = [];
+
+        function showSheetWarning(msg) {
+            const banner = document.getElementById('sheetErrorBanner');
+            const text = document.getElementById('sheetErrorText');
+            if (banner && text) {
+                text.innerText = msg;
+                banner.classList.remove('hidden');
+            }
+        }
+
+        function getCellStr(c, col) {
+            if (!c || !c[col]) return "";
+            if (c[col].f !== undefined && c[col].f !== null && String(c[col].f).trim() !== "") {
+                return String(c[col].f).trim();
+            }
+            if (c[col].v !== undefined && c[col].v !== null) {
+                return String(c[col].v).trim();
+            }
+            return "";
+        }
+
+        function populateYearDropdown(rows) {
+            const yearSelect = document.getElementById('yearFilter');
+            const currentSelection = yearSelect.value;
+            const uniqueYears = [...new Set(rows.map(r => String(r.year).trim()).filter(Boolean))]
+                .sort((a, b) => Number(b) - Number(a));
+
+            if (uniqueYears.length === 0) return;
+
+            yearSelect.innerHTML = `<option value="ALL">All Years / Sessions</option>` +
+                uniqueYears.map(y => `<option value="${y}">Year ${y}</option>`).join('');
+
+            if (uniqueYears.includes(currentSelection)) {
+                yearSelect.value = currentSelection;
+            }
+        }
+
+        // JSONP Callback for Previous Year Question Papers Sheet (Cols A to K)
+        window.handlePyqSheetResponse = function(response) {
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.classList.add('hidden');
+
+            if (!response || response.status === "error") {
+                console.warn("PYQ sheet sync warning:", response);
+                return;
+            }
+
+            if (response.table && response.table.rows) {
+                const parsedRows = response.table.rows
+                    .map(row => {
+                        const c = row.c || [];
+                        const rawBool = getCellStr(c, 7).toLowerCase();
+                        return {
+                            id: getCellStr(c, 0),
+                            category: getCellStr(c, 1) || "TNTET",
+                            title: getCellStr(c, 2),
+                            year: getCellStr(c, 3),
+                            subCategory: getCellStr(c, 4),
+                            questionPaperUrl: getCellStr(c, 5) || getCellStr(c, 10),
+                            answerKeyUrl: getCellStr(c, 6),
+                            hasInteractiveTest: rawBool === "true" || rawBool === "yes" || rawBool === "1",
+                            interactiveTestUrl: getCellStr(c, 8),
+                            createdAt: getCellStr(c, 9) || "—"
+                        };
+                    })
+                    .filter(item => {
+                        const isHeader = item.id.toLowerCase() === 'id' ||
+                                         item.category.toLowerCase() === 'category' ||
+                                         item.title.toLowerCase() === 'title';
+                        return !isHeader && (item.title !== "" || item.questionPaperUrl !== "");
+                    });
+
+                if (parsedRows.length > 0) {
+                    pyqData = parsedRows;
+                    populateYearDropdown(pyqData);
+                    if (currentTab === 'pyq') renderCards();
+                }
+            }
+        };
+
+        function fetchPyqJSONP() {
+            if (!PYQ_SHEET_ID) return;
+
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.classList.remove('hidden');
+
+            const oldScript = document.getElementById('gviz-pyq-script');
+            if (oldScript) oldScript.remove();
+
+            const tabParam = PYQ_SHEET_TAB ? `&sheet=${encodeURIComponent(PYQ_SHEET_TAB)}` : "";
+            const script = document.createElement('script');
+            script.id = 'gviz-pyq-script';
+            script.src = `https://docs.google.com/spreadsheets/d/${PYQ_SHEET_ID}/gviz/tq?tqx=responseHandler:handlePyqSheetResponse${tabParam}`;
+            script.onerror = function() {
+                if (loader) loader.classList.add('hidden');
+            };
+            document.body.appendChild(script);
+        }
+
+        // Global JSONP callback for Additional Support Materials
+        window.handleSheetResponse = function(response) {
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.classList.add('hidden');
+
+            if (!response || response.status === "error") {
+                if (currentTab === 'materials') {
+                    showSheetWarning("Could not load Support Materials Google Sheet. Make sure Share is set to 'Anyone with the link (Viewer)'.");
+                    renderCards();
+                }
+                return;
+            }
+
+            if (response.table && response.table.rows) {
+                supportMaterialsData = response.table.rows
+                    .map((row, idx) => {
+                        const c = row.c || [];
+                        return {
+                            sno: getCellStr(c, 0) || (idx + 1),
+                            subject: getCellStr(c, 1),
+                            topic: getCellStr(c, 2),
+                            sessionNo: getCellStr(c, 3),
+                            materialLink: getCellStr(c, 4)
+                        };
+                    })
+                    .filter(item => {
+                        const isHeader = String(item.sno).toLowerCase().includes('sno') ||
+                                         String(item.subject).toLowerCase().includes('subject');
+                        return !isHeader && (item.subject !== "" || item.topic !== "" || item.materialLink !== "");
+                    });
+
+                if (currentTab === 'materials') {
+                    renderCards();
+                }
+            }
+        };
+
+        function fetchSupportMaterialsJSONP() {
+            const loader = document.getElementById('loadingStatus');
+            if (loader) loader.classList.remove('hidden');
+
+            const oldScript = document.getElementById('gviz-jsonp-script');
+            if (oldScript) oldScript.remove();
+
+            const tabParam = GOOGLE_SHEET_TAB ? `&sheet=${encodeURIComponent(GOOGLE_SHEET_TAB)}` : "";
+            const script = document.createElement('script');
+            script.id = 'gviz-jsonp-script';
+            script.src = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=responseHandler:handleSheetResponse${tabParam}`;
+            script.onerror = function() {
+                if (loader) loader.classList.add('hidden');
+                if (currentTab === 'materials') {
+                    showSheetWarning("Could not connect to Support Materials Google Sheet. Ensure 'Anyone with the link (Viewer)' is enabled.");
+                    renderCards();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        function getMaterialMeta(url) {
+            if (!url) return { type: "RESOURCE", icon: "fa-file", badgeClass: "bg-slate-100 text-slate-700 border-slate-200", btnText: "Open Resource", btnBg: "bg-[#1e3a8a] hover:bg-blue-900", openUrl: "#" };
+            const cleanUrl = url.trim();
+
+            if (cleanUrl.includes("docs.google.com/presentation")) {
+                const slideMatch = cleanUrl.match(/\/presentation\/d\/([a-zA-Z0-9_-]+)/);
+                const slideId = slideMatch ? slideMatch[1] : null;
+                const presentationUrl = slideId
+                    ? `https://docs.google.com/presentation/d/${slideId}/preview`
+                    : cleanUrl;
+
+                return {
+                    type: "GOOGLE SLIDE",
+                    icon: "fa-file-powerpoint",
+                    badgeClass: "bg-amber-100 text-amber-800 border-amber-300",
+                    btnText: "Open Presentation Slide",
+                    btnBg: "bg-amber-600 hover:bg-amber-700",
+                    openUrl: presentationUrl
+                };
+            }
+
+            const driveMatch = cleanUrl.match(/id=([a-zA-Z0-9_-]+)/) || cleanUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (driveMatch && driveMatch[1]) {
+                return {
+                    type: "PDF MATERIAL",
+                    icon: "fa-file-pdf",
+                    badgeClass: "bg-red-50 text-red-700 border-red-200",
+                    btnText: "View / Download PDF",
+                    btnBg: "bg-[#1e3a8a] hover:bg-blue-900",
+                    openUrl: `https://drive.google.com/file/d/${driveMatch[1]}/view?usp=sharing`
+                };
+            }
+
+            return {
+                type: "STUDY MATERIAL",
+                icon: "fa-file-lines",
+                badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+                btnText: "Open Resource",
+                btnBg: "bg-[#1e3a8a] hover:bg-blue-900",
+                openUrl: cleanUrl
+            };
+        }
+
+        function formatSafeDownloadLink(url) {
+            if (!url) return "#";
+            const idMatch = url.match(/id=([a-zA-Z0-9_-]+)/) || url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1]) {
+                return `https://drive.google.com/file/d/${idMatch[1]}/view?usp=sharing`;
+            }
+            return url;
+        }
+
+        window.switchTab = function(tabName) {
+            currentTab = tabName;
+            const pyqBtn = document.getElementById('tab-pyq');
+            const matBtn = document.getElementById('tab-materials');
+            const breadcrumb = document.getElementById('breadcrumbText');
+            document.getElementById('sheetErrorBanner').classList.add('hidden');
+
+            if (tabName === 'pyq') {
+                pyqBtn.className = "tab-btn tab-active flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-[#1e3a8a] text-white shadow-sm flex items-center justify-center gap-2 cursor-pointer";
+                matBtn.className = "tab-btn tab-inactive flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-slate-50 text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2 cursor-pointer";
+                breadcrumb.innerText = "Previous Year Question Papers";
+            } else {
+                matBtn.className = "tab-btn tab-active flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-[#1e3a8a] text-white shadow-sm flex items-center justify-center gap-2 cursor-pointer";
+                pyqBtn.className = "tab-btn tab-inactive flex-1 py-3.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all bg-slate-50 text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2 cursor-pointer";
+                breadcrumb.innerText = "Additional Support Materials";
+
+                if (supportMaterialsData.length === 0) {
+                    fetchSupportMaterialsJSONP();
+                }
+            }
+
+            renderCards();
+        };
+
+        window.renderCards = function() {
+            const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+            const yearVal = document.getElementById('yearFilter').value;
+            const subCatVal = document.getElementById('subjectFilter').value;
+
+            const grid = document.getElementById('cardsGrid');
+            const empty = document.getElementById('emptyState');
+            const countLabel = document.getElementById('papersCount');
+
+            grid.innerHTML = "";
+
+            if (currentTab === 'pyq') {
+                const filtered = pyqData.filter(item => {
+                    const matchesSearch = (
+                        (item.title || "").toLowerCase().includes(searchVal) ||
+                        (item.subCategory || "").toLowerCase().includes(searchVal) ||
+                        (item.year || "").toString().includes(searchVal) ||
+                        (item.id || "").toLowerCase().includes(searchVal)
+                    );
+
+                    const matchesYear = yearVal === "ALL" || item.year.toString() === yearVal;
+                    const matchesSubject = subCatVal === "ALL" || item.subCategory.toUpperCase().includes(subCatVal.toUpperCase());
+
+                    return matchesSearch && matchesYear && matchesSubject;
+                });
+
+                countLabel.innerText = filtered.length;
+                if (filtered.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+                renderPyqCards(filtered, grid);
+
+            } else {
+                const filtered = supportMaterialsData.filter(item => {
+                    const sessionStr = (item.sessionNo || "").toString().toLowerCase();
+                    const topicStr = (item.topic || "").toLowerCase();
+                    const subjectStr = (item.subject || "").toLowerCase();
+                    const snoStr = (item.sno || "").toString();
+
+                    const matchesSearch = (
+                        topicStr.includes(searchVal) ||
+                        subjectStr.includes(searchVal) ||
+                        sessionStr.includes(searchVal) ||
+                        snoStr.includes(searchVal)
+                    );
+
+                    const matchesYear = yearVal === "ALL" || sessionStr.includes(yearVal) || !sessionStr.match(/20\d\d/);
+                    const matchesSubject = subCatVal === "ALL" || subjectStr.toUpperCase().includes(subCatVal.slice(0, 4).toUpperCase());
+
+                    return matchesSearch && matchesYear && matchesSubject;
+                });
+
+                countLabel.innerText = filtered.length;
+                if (filtered.length === 0) {
+                    empty.classList.remove('hidden');
+                    return;
+                }
+                empty.classList.add('hidden');
+                renderMaterialCards(filtered, grid);
+            }
+        };
+
+        function renderPyqCards(items, container) {
+            items.forEach(item => {
+                const subUpper = (item.subCategory || "").toUpperCase();
+                let subjectBadgeColor = 'bg-amber-50 text-amber-700 border-amber-200';
+                let subjectIcon = 'fa-landmark';
+
+                if (subUpper.includes('MATHS')) {
+                    subjectBadgeColor = 'bg-cyan-50 text-cyan-700 border-cyan-200';
+                    subjectIcon = 'fa-calculator';
+                } else if (subUpper.includes('TAMIL')) {
+                    subjectBadgeColor = 'bg-orange-50 text-orange-700 border-orange-200';
+                    subjectIcon = 'fa-language';
+                } else if (subUpper.includes('ENG')) {
+                    subjectBadgeColor = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                    subjectIcon = 'fa-spell-check';
+                }
+
+                const cardHtml = `
+                    <div class="res-card bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 border border-slate-200/80 flex flex-col justify-between overflow-hidden group">
+                        <div class="res-card-top p-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 mb-3" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                                <span class="res-badge-primary bg-[#1e3a8a] text-white text-[11px] font-black uppercase px-2.5 py-1 rounded-lg tracking-wider">
+                                    ${item.category}
+                                </span>
+                                <span class="res-badge-year bg-slate-100 text-slate-700 text-xs font-black px-2.5 py-1 rounded-lg">
+                                    <i class="fa-regular fa-calendar mr-1 text-slate-400"></i> ${item.year}
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-black text-slate-800 tracking-tight group-hover:text-blue-900 transition" style="margin:0 0 0.5rem 0;font-size:1.1rem;font-weight:900;">
+                                ${item.title}
+                            </h3>
+
+                            <div class="mt-2 flex items-center gap-1.5">
+                                <span class="text-[11px] font-bold border px-2.5 py-1 rounded-md flex items-center gap-1.5 ${subjectBadgeColor}" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:11px;font-weight:700;padding:0.25rem 0.6rem;border-radius:0.4rem;border:1px solid #e2e8f0;background:#f8fafc;">
+                                    <i class="fa-solid ${subjectIcon}"></i> ${item.subCategory}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="res-card-bottom p-5 space-y-3 flex-grow flex flex-col justify-end">
+                            <div class="text-[11px] font-semibold text-slate-400 flex justify-between items-center" style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;">
+                                <span>Ref: <strong class="text-slate-600 font-mono">${item.id}</strong></span>
+                                <span>Updated: ${item.createdAt}</span>
+                            </div>
+
+                            <div class="space-y-2 pt-2" style="display:flex;flex-direction:column;gap:0.5rem;">
+                                <a href="${formatSafeDownloadLink(item.questionPaperUrl)}" target="_blank" rel="noopener noreferrer"
+                                   class="res-primary-btn w-full bg-[#1e3a8a] hover:bg-blue-900 text-white py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                                    <i class="fa-solid fa-file-pdf text-red-300"></i> View / Download Question Paper
+                                </a>
+
+                                <div class="res-sub-grid grid grid-cols-2 gap-2">
+                                    ${item.answerKeyUrl ? `
+                                        <a href="${item.answerKeyUrl}" target="_blank"
+                                           class="bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 py-2 px-3 rounded-xl font-bold text-[11px] text-center transition flex items-center justify-center gap-1.5" style="display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.5rem;border-radius:0.75rem;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:700;">
+                                            <i class="fa-solid fa-key"></i> Answer Key
+                                        </a>
+                                    ` : `
+                                        <button disabled class="res-disabled-btn bg-slate-50 text-slate-400 border border-slate-200 py-2 px-3 rounded-xl font-semibold text-[11px] text-center cursor-not-allowed opacity-75">
+                                            <i class="fa-regular fa-clock"></i> Key Soon
+                                        </button>
+                                    `}
+
+                                    ${item.hasInteractiveTest && item.interactiveTestUrl ? `
+                                        <a href="${item.interactiveTestUrl}" target="_blank"
+                                           class="bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 py-2 px-3 rounded-xl font-bold text-[11px] text-center transition flex items-center justify-center gap-1.5" style="display:flex;align-items:center;justify-content:center;gap:0.35rem;padding:0.5rem;border-radius:0.75rem;background:#faf5ff;color:#6b21a8;border:1px solid #e9d5ff;font-size:11px;font-weight:700;">
+                                            <i class="fa-solid fa-laptop-code"></i> Online Test
+                                        </a>
+                                    ` : `
+                                        <button disabled class="res-disabled-btn bg-slate-50 text-slate-400 border border-slate-200 py-2 px-3 rounded-xl font-semibold text-[11px] text-center cursor-not-allowed opacity-75">
+                                            <i class="fa-solid fa-lock"></i> Test Offline
+                                        </button>
+                                    `}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        function renderMaterialCards(items, container) {
+            items.forEach(item => {
+                const meta = getMaterialMeta(item.materialLink);
+                const subjectUpper = (item.subject || "").toUpperCase();
+
+                let subjColor = "bg-blue-50 text-blue-700 border-blue-200";
+                let subjIcon = "fa-book-open";
+
+                if (subjectUpper.includes("SOCIAL")) {
+                    subjColor = "bg-amber-50 text-amber-700 border-amber-200";
+                    subjIcon = "fa-landmark";
+                } else if (subjectUpper.includes("MATH")) {
+                    subjColor = "bg-cyan-50 text-cyan-700 border-cyan-200";
+                    subjIcon = "fa-calculator";
+                } else if (subjectUpper.includes("SCI")) {
+                    subjColor = "bg-emerald-50 text-emerald-700 border-emerald-200";
+                    subjIcon = "fa-flask";
+                } else if (subjectUpper.includes("PSY")) {
+                    subjColor = "bg-purple-50 text-purple-700 border-purple-200";
+                    subjIcon = "fa-brain";
+                } else if (subjectUpper.includes("TAMIL")) {
+                    subjColor = "bg-orange-50 text-orange-700 border-orange-200";
+                    subjIcon = "fa-language";
+                } else if (subjectUpper.includes("ENG")) {
+                    subjColor = "bg-indigo-50 text-indigo-700 border-indigo-200";
+                    subjIcon = "fa-spell-check";
+                }
+
+                const cardHtml = `
+                    <div class="res-card bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 border border-slate-200/80 flex flex-col justify-between overflow-hidden group">
+                        <div class="res-card-top p-5 border-b border-slate-100">
+                            <div class="flex items-center justify-between gap-2 mb-3" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                                <span class="text-[11px] font-black border px-2.5 py-1 rounded-lg uppercase tracking-wider ${subjColor} flex items-center gap-1.5" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:11px;font-weight:800;padding:0.25rem 0.6rem;border-radius:0.5rem;border:1px solid #cbd5e1;background:#eff6ff;color:#1d4ed8;">
+                                    <i class="fa-solid ${subjIcon}"></i> ${item.subject || 'Resource'}
+                                </span>
+                                <span class="res-badge-year bg-slate-100 text-slate-700 text-xs font-black px-2.5 py-1 rounded-lg font-mono">
+                                    Session ${item.sessionNo || '-'}
+                                </span>
+                            </div>
+
+                            <h3 class="text-lg font-black text-slate-800 tracking-tight group-hover:text-blue-900 transition capitalize leading-snug" style="margin:0 0 0.5rem 0;font-size:1.05rem;font-weight:900;">
+                                ${item.topic || 'Untitled Material'}
+                            </h3>
+
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="text-[10px] font-black border px-2 py-0.5 rounded-md uppercase tracking-wider flex items-center gap-1.5 ${meta.badgeClass}" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:10px;font-weight:800;padding:0.2rem 0.5rem;border-radius:0.4rem;border:1px solid #e2e8f0;background:#f8fafc;">
+                                    <i class="fa-solid ${meta.icon}"></i> ${meta.type}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="res-card-bottom p-5 space-y-3 flex-grow flex flex-col justify-end">
+                            <div class="text-[11px] font-semibold text-slate-400 flex justify-between items-center" style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;">
+                                <span>Item #${item.sno}</span>
+                                <span class="font-mono text-slate-500">Ref: ${item.sessionNo || '-'}</span>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="${meta.openUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="res-primary-btn w-full ${meta.btnBg} text-white py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition">
+                                    <i class="fa-solid ${meta.icon}"></i> ${meta.btnText}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        window.resetFilters = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('yearFilter').value = 'ALL';
+            document.getElementById('subjectFilter').value = 'ALL';
+            renderCards();
+        };
+
+        // Initial Load
+        renderCards();
+        fetchPyqJSONP();
+        fetchSupportMaterialsJSONP();
+    </script>
+</body>
+</html>

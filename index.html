@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN Classroom | Educational Hub</title>
+    <script src="/tailwind.js" onerror="this.onerror=null;this.src='https://cdn.tailwindcss.com';"></script>
+    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZZ985WL51"></script>
+    <script>
+      window.dataLayer = window.location.hostname === 'localhost' ? [] : (window.dataLayer || []);
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-MZZ985WL51', {
+        page_path: window.location.pathname,
+        cookie_flags: 'max-age=7200;Secure;SameSite=None'
+      });
+    </script>
+
+    <style>
+        body { -webkit-tap-highlight-color: transparent; font-family: sans-serif; background-color: #f8fafc; }
+        .tamil-fix { font-family: 'Segoe UI', 'Latha', sans-serif !important; }
+
+        /* FIXED: Prevents invisible dropdown menus from hijacking clicks */
+        .dropdown-menu { z-index: 50 !important; pointer-events: none; }
+        .dropdown-active { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; z-index: 50 !important; pointer-events: auto !important; }
+
+        /* CLEAN MINIMALIST WIDGET LAYOUT (DESKTOP) */
+        @media (min-width: 640px) {
+            .clean-hub-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.5rem;
+                width: 100%;
+                max-width: 720px;
+                margin: 1.5rem auto;
+            }
+            .hub-card {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 20px;
+                padding: 1.5rem;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .hub-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+            }
+        }
+
+        /* MOBILE ACCORDION DROPDOWN STYLES */
+        @media (max-width: 639px) {
+            .mobile-accordion-header[data-open="true"] .accordion-icon {
+                transform: rotate(180deg);
+            }
+            .mobile-accordion-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+
+    <!-- Top Navigation Menu Pipeline Placeholder -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- MAIN HUB DASHBOARD -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-8 space-y-8 pb-24">
+
+        <!-- BRAND HERO MODULE -->
+        <div class="bg-white border border-slate-100 rounded-3xl p-6 shadow-xl space-y-2">
+            <h1 class="text-2xl font-black tracking-tight flex items-center gap-2">
+                <span class="p-2 bg-blue-50 text-blue-600 rounded-xl">
+                    <i class="fa-solid fa-school"></i>
+                </span>
+                <span>
+                    <span class="text-slate-900">TN</span><span class="text-red-600">CLASSROOM</span>
+                </span>
+            </h1>
+            <p class="text-slate-500 text-xs leading-relaxed">This portal is a comprehensive, free digital learning platform dedicated to supporting teachers, school students, TNTET aspirants, and candidates preparing for competitive examinations such as TNPSC, Banking, SSC, and other government recruitment exams. Through curated study materials, practice tests, and interactive learning resources, we strive to make quality education accessible to all.</p>
+        </div>
+
+        <!-- ================================================================ -->
+        <!-- ANDROID APP GOOGLE PLAY STORE BANNER                             -->
+        <!-- ================================================================ -->
+        <section class="bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white rounded-3xl p-6 shadow-xl border border-emerald-900/40 relative overflow-hidden">
+            <!-- Decorative Accent Circle -->
+            <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-3xl shadow-inner flex-shrink-0">
+                        <i class="fa-brands fa-google-play"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="text-lg font-black tracking-tight text-white">TNClassroom Android App</h3>
+                            <span class="px-2 py-0.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold rounded-full">Google Play</span>
+                            <span class="px-2 py-0.5 bg-white/10 text-slate-300 text-[10px] font-bold rounded-full">Free</span>
+                        </div>
+                        <p class="text-slate-300 text-xs mt-1 leading-relaxed">Now available on the Google Play Store! Practice NMMS SAT, MAT &amp; Full Test Series, take TNTET mock tests, and check scores directly on your Android phone.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto flex-shrink-0">
+                    <a href="https://play.google.com/store/apps/details?id=com.tnclassroom.app" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition duration-200 shadow-lg shadow-emerald-500/20">
+                        <i class="fa-brands fa-google-play text-sm"></i>
+                        <span>Get on Google Play</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] text-slate-400">
+                <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
+                <span>Official release on <strong>Google Play</strong> — install safely with automatic updates on Android devices.</span>
+            </div>
+        </section>
+
+        <!-- PORTAL INTERSECTION INTERFACE -->
+        <section class="py-8 bg-white border border-slate-200/60 rounded-3xl shadow-xl flex flex-col items-center justify-center min-h-[350px] px-4 sm:px-8">
+            <div class="text-center space-y-1 mb-6">
+                <h2 class="text-xl font-black text-slate-900 tracking-tight">Explore Learning Resources</h2>
+                <p class="text-slate-400 text-xs hidden sm:block">Choose a program category below to view learning materials and resources.</p>
+                <p class="text-slate-400 text-[11px] sm:hidden">Tap categories below to view portal curriculum paths</p>
+            </div>
+
+            <!-- MOBILE ACCORDIONS (SM BLOCK HIDE) -->
+            <div class="w-full max-w-sm flex flex-col gap-3 sm:hidden">
+                <!-- NMMS Accordion -->
+                <div class="border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/40">
+                    <button onclick="toggleMobileAccordion('mob-nmms-panel', this)" class="mobile-accordion-header w-full p-4 flex justify-between items-center bg-white border-b border-slate-100 font-black text-xs text-emerald-600 uppercase tracking-wider" data-open="false">
+                        <span><i class="fa-solid fa-graduation-cap mr-2"></i> NMMS HUB </span>
+                        <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="mob-nmms-panel" class="mobile-accordion-content">
+                        <div class="px-3 pt-3 bg-slate-50/50">
+                            <a href="./nmms-sat/guide/" target="_blank" class="w-full flex items-center justify-center gap-1.5 p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-center text-xs font-bold text-indigo-700 active:bg-indigo-600 active:text-white transition shadow-2xs">
+                                <i class="fa-solid fa-map-location-dot text-xs"></i> HOW TO USE
+                            </a>
+                        </div>
+                        <div class="p-3 grid grid-cols-2 gap-2 bg-slate-50/50">
+                            <a href="./nmms-sat/" class="p-3 bg-white border rounded-xl text-center text-xs font-bold text-slate-700 active:bg-emerald-50 active:text-emerald-600 transition">SAT PORTAL</a>
+                            <a href="./nmms-mat/" class="p-3 bg-white border rounded-xl text-center text-xs font-bold text-slate-700 active:bg-emerald-50 active:text-emerald-600 transition">MAT PORTAL</a>
+                            <a href="./nmms-model-test/" class="p-3 bg-white border rounded-xl text-center text-xs font-bold text-slate-700 active:bg-emerald-50 active:text-emerald-600 transition">MODEL TEST</a>
+                            <a href="./nmms-full-test/" class="p-3 bg-emerald-600 text-white border border-emerald-700 rounded-xl text-center text-xs font-bold active:bg-emerald-700 transition shadow-2xs">FULL TEST SERIES</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TNTET Accordion -->
+                <div class="border border-slate-100 rounded-2xl overflow-hidden bg-slate-50/40">
+                    <button onclick="toggleMobileAccordion('mob-tntet-panel', this)" class="mobile-accordion-header w-full p-4 flex justify-between items-center bg-white border-b border-slate-100 font-black text-xs text-indigo-600 uppercase tracking-wider" data-open="false">
+                        <span><i class="fa-solid fa-book-open mr-2"></i> TNTET Exam Hub</span>
+                        <i class="fa-solid fa-chevron-down accordion-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="mob-tntet-panel" class="mobile-accordion-content">
+                        <!-- Top Link: How to use -->
+                        <div class="px-3 pt-3 bg-slate-50/50">
+                            <a href="./guide/TntetGuide.html" target="_blank" class="w-full flex items-center justify-center gap-1.5 p-2 bg-indigo-50 border border-indigo-200 rounded-xl text-center text-xs font-bold text-indigo-700 active:bg-indigo-600 active:text-white transition shadow-2xs">
+                                <i class="fa-solid fa-map-location-dot text-xs"></i> HOW TO USE
+                            </a>
+                        </div>
+                        <div class="p-3 grid grid-cols-2 gap-2 bg-slate-50/50">
+                            <a href="./tntet-psychology/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">Psychology</a>
+                            <a href="./tntet-tamil/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">Tamil</a>
+                            <a href="./tntet-english/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">English</a>
+                            <a href="./tntet-maths/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">Maths</a>
+                            <a href="./tntet-science/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">Science</a>
+                            <a href="./tntet-social/" class="p-2.5 bg-white border rounded-xl text-center text-xs font-semibold text-slate-700">Social Science</a>
+                            <a href="/tnc_resources.html" class="col-span-2 flex items-center justify-center gap-1.5 p-2.5 bg-[#1e3a8a] text-white border border-blue-900 rounded-xl text-center text-xs font-bold active:bg-blue-900 transition shadow-2xs">
+                                <i class="fa-solid fa-file-lines text-xs text-cyan-300"></i> Previous Yr Questions
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESKTOP CLEAN AND MODERN CARD HUB -->
+            <nav class="clean-hub-grid hidden sm:grid" aria-label="Educational Platform Directory">
+                <!-- NMMS Card Module -->
+                <div class="hub-card border-l-4 border-emerald-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl text-sm"><i class="fa-solid fa-graduation-cap"></i></span>
+                                <h4 class="font-black text-slate-900 text-sm uppercase tracking-wider">NMMS Hub</h4>
+                            </div>
+                            <a href="./nmms-sat/guide/" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-[10px] font-bold transition shadow-2xs">
+                                <i class="fa-solid fa-map-location-dot text-xs"></i> HOW TO USE
+                            </a>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mb-4 leading-normal">Access National Means-cum-Merit Scholarship preparatory portals for SAT and MAT streams.</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="./nmms-sat/" class="flex items-center justify-center gap-2 p-2.5 border border-slate-200 hover:border-emerald-200 hover:text-emerald-600 hover:bg-emerald-50/30 rounded-xl text-xs font-bold text-slate-700 transition"><i class="fa-solid fa-chart-pie text-xs opacity-70"></i> SAT Portal</a>
+                        <a href="./nmms-mat/" class="flex items-center justify-center gap-2 p-2.5 border border-slate-200 hover:border-emerald-200 hover:text-emerald-600 hover:bg-emerald-50/30 rounded-xl text-xs font-bold text-slate-700 transition"><i class="fa-solid fa-brain text-xs opacity-70"></i> MAT Portal</a>
+                        <a href="./nmms-model-test/" class="flex items-center justify-center gap-2 p-2.5 border border-slate-200 hover:border-emerald-200 hover:text-emerald-600 hover:bg-emerald-50/30 rounded-xl text-xs font-bold text-slate-700 transition"><i class="fa-solid fa-file-circle-check text-xs opacity-70"></i> MODEL TEST</a>
+                        <a href="./nmms-full-test/" class="flex items-center justify-center gap-2 p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-2xs"><i class="fa-solid fa-layer-group text-xs"></i> FULL TEST SERIES</a>
+                    </div>
+                </div>
+
+                <!-- TNTET Card Module -->
+                <div class="hub-card border-l-4 border-indigo-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <span class="p-2 bg-indigo-50 text-indigo-600 rounded-xl text-sm"><i class="fa-solid fa-book-open"></i></span>
+                                <h4 class="font-black text-slate-900 text-sm uppercase tracking-wider">TNTET Hub</h4>
+                            </div>
+                            <a href="./guide/TntetGuide.html" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-indigo-50 border border-indigo-200 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-lg text-[10px] font-bold transition shadow-2xs">
+                                <i class="fa-solid fa-map-location-dot text-xs"></i> GUIDE
+                            </a>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mb-4 leading-normal">Video, Text and online Test material built specifically for Tamil Nadu Teacher Eligibility Test aspirants.</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <a href="./tntet-psychology/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">Psychology</a>
+                        <a href="./tntet-tamil/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">Tamil</a>
+                        <a href="./tntet-english/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">English</a>
+                        <a href="./tntet-maths/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">Maths</a>
+                        <a href="./tntet-science/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">Science</a>
+                        <a href="./tntet-social/" class="p-2 text-center border border-slate-100 hover:border-indigo-200 hover:text-indigo-600 hover:bg-indigo-50/30 rounded-xl text-[10px] font-bold text-slate-600 transition">Social</a>
+                        <a href="/tnc_resources.html" class="col-span-3 flex items-center justify-center gap-1.5 p-2 bg-[#1e3a8a] hover:bg-blue-900 text-white rounded-xl text-[11px] font-bold transition shadow-2xs">
+                            <i class="fa-solid fa-file-lines text-[11px] text-cyan-300"></i> Previous Yr Questions
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </section>
+
+        <!-- FAST SCORE TRACKER INDEX BLOCK -->
+        <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-6 rounded-3xl shadow-md border border-slate-800 space-y-4 max-w-md mx-auto w-full">
+            <div>
+                <h3 class="font-black text-sm tracking-tight">Test Scores Tracker</h3>
+                <p class="text-slate-400 text-[11px] mt-0.5 leading-relaxed">Teachers-Type your Mobile number. Students-Type your EMIS Number</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="tel" id="homeMobileCheck" maxlength="10" placeholder="MOBILE/EMIS NUMBER" class="flex-grow bg-white/10 border border-white/10 rounded-xl p-3 text-center font-mono font-bold text-sm tracking-widest text-white placeholder-white/20 outline-none focus:border-cyan-400">
+                <button onclick="routeToScores(event)" class="bg-cyan-400 hover:bg-white text-blue-950 font-black text-xs px-6 py-3 rounded-xl transition uppercase tracking-wider shadow whitespace-nowrap">View My Scores</button>
+            </div>
+        </div>
+
+        <!-- SOCIAL MEDIA CHANNELS MATRIX MODULE -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-2 px-1">
+                <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+                <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase">Our Official Social Media Pages</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Telegram Card -->
+                <a href="https://t.me/tnclassroom" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-sky-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-base group-hover:bg-sky-500 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-telegram"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Telegram Channel</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Instant Updates &amp; Notes</p>
+                    </div>
+                </a>
+
+                <!-- YouTube Card -->
+                <a href="https://www.youtube.com/@tnclassroomchannel" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-red-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base group-hover:bg-red-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Our YouTube Channel</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Free Video Lessons</p>
+                    </div>
+                </a>
+
+                <!-- Facebook Card -->
+                <a href="https://www.facebook.com/share/1HJHjaMd55/" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-blue-600 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Facebook Page</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Educational Content Updates</p>
+                    </div>
+                </a>
+
+                <!-- Instagram Card -->
+                <a href="https://www.instagram.com/tnclassroom/" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-pink-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-base group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:to-purple-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Instagram Feed</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Educational Content Updates</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- REGULATORY FOOTER NAVIGATION LINKS -->
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-4 border-t border-slate-200/60 text-xs font-bold text-slate-400" aria-label="Legal Directory">
+            <a href="/about-us.html" class="hover:text-indigo-600 transition">About Us</a>
+            <a href="/privacy-policy.html" class="hover:text-indigo-600 transition">Privacy Policy</a>
+            <a href="/disclaimer.html" class="hover:text-indigo-600 transition">Disclaimer</a>
+            <a href="/contact-us.html" class="hover:text-indigo-600 transition">Contact Us</a>
+        </nav>
+    </main>
+
+    <!-- Floating Trigger Button for Modal Popup -->
+    <button onclick="toggleFeedbackModal(true)" class="fixed bottom-6 right-6 z-40 bg-[#10b981] hover:bg-[#059669] text-white px-5 py-3 rounded-full font-black text-xs uppercase tracking-wider shadow-2xl transition flex items-center gap-2 border-2 border-white">
+        <i class="fa-solid fa-comment-dots text-sm"></i> FeedBack
+    </button>
+
+    <!-- Feedback Form Overlay Modal Structure -->
+    <div id="feedback-modal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 invisible opacity-0 transition-all duration-300" onclick="toggleFeedbackModal(false)">
+        <div class="w-full max-w-md bg-white rounded-[2rem] p-6 shadow-2xl relative border border-slate-100 transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#10b981]"></span>
+                    <h3 class="text-sm font-black tracking-widest text-slate-800 uppercase">Share Your Suggestions</h3>
+                </div>
+                <button onclick="toggleFeedbackModal(false)" class="w-7 h-7 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <form id="native-feedback-form" onsubmit="submitFeedbackToFirebase(event)" class="space-y-4">
+                <div class="space-y-3">
+                    <div>
+                        <input type="text" id="fb-name" required placeholder="Full Name" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <input type="tel" id="fb-mobile" pattern="[0-9]{10}" placeholder="Mobile Number (Optional)" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <input type="email" id="fb-email" placeholder="Email Address (Optional)" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <textarea id="fb-text" required placeholder="Write your feedback or suggestions here..." class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 h-28 resize-none focus:border-[#10b981] transition"></textarea>
+                    </div>
+                </div>
+                <button type="submit" id="fb-submit-btn" class="w-full bg-[#10b981] hover:bg-[#059669] text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow transition">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DYNAMIC COMPLIANCE DIALOG VIEW OVERLAY MODAL -->
+    <div id="compliance-modal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 invisible opacity-0 transition-all duration-300" onclick="closeComplianceModal()">
+        <div class="w-full max-w-xl bg-white rounded-[2rem] p-6 md:p-8 shadow-2xl relative border border-slate-100 transform scale-95 transition-transform duration-300 flex flex-col max-h-[85vh]" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-4 flex-shrink-0">
+                <div class="flex items-center gap-2">
+                    <span id="compliance-indicator" class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                    <h3 id="compliance-title" class="text-sm font-black tracking-widest text-slate-900 uppercase font-mono">Legal Guidelines</h3>
+                </div>
+                <button onclick="closeComplianceModal()" class="w-7 h-7 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+            <div id="compliance-body" class="overflow-y-auto text-slate-600 text-xs md:text-sm leading-relaxed space-y-4 pr-1 scrollbar-thin select-text">
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-6 text-center text-xs mt-auto">
+        <p>&copy; 2026 tnclassroom.com | A Professional Learning Platform for Students &amp; Teachers</p>
+    </footer>
+
+    <!-- FIREBASE CORE MODULE INITIALIZER -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBW92t7GWAf6vIHdJ83n7Nz7Io3y2GArVw",
+            authDomain: "tnclassroom-mcq-new.firebaseapp.com",
+            projectId: "tnclassroom-mcq-new",
+            storageBucket: "tnclassroom-mcq-new.firebasestorage.app",
+            messagingSenderId: "808928665241",
+            appId: "1:808928665241:web:5a8a9e3f4ee5b885c9a208",
+            measurementId: "G-L059C061EY"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.dbRef = db; window.setDocDoc = doc; window.writeDoc = setDoc;
+    </script>
+
+    <!-- ENGINE SCRIPTS MATRIX -->
+    <script>
+        const COMPLIANCE_REGULATORY_MAP = {
+            privacy: {
+                title: "Privacy Policy",
+                color: "bg-blue-600",
+                html: `
+                    <p class="font-bold text-slate-800">At tnclassroom, accessible from www.tnclassroom.com, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by tnclassroom and how we use it.</p>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-1 uppercase tracking-tight text-xs">Log Files</h4>
+                        <p>tnclassroom follows a standard procedure of using log files. These files log visitors when they visit websites. Most hosting companies do this as part of hosting services' analytics.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-1 uppercase tracking-tight text-xs">Cookies and Web Beacons</h4>
+                        <p>Like any other website, tnclassroom uses 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited.</p>
+                    </div>
+                `
+            },
+            about: {
+                title: "About Us",
+                color: "bg-indigo-600",
+                html: `
+                    <p class="font-bold text-slate-800">Welcome to tnclassroom, a dedicated digital platform designed to empower students and teachers across Tamil Nadu.</p>
+                    <p>Founded by the <span class="font-semibold text-slate-800">Teachers' Network for Skills & Education Development, Thanjavur</span> who are also behind the YouTube channel <span class="text-red-600 font-semibold">TNSED - THANJAVUR</span>, our mission is to provide high-quality, accessible, and free educational resources.</p>
+                    <div>
+                        <h4 class="font-black text-slate-900 mb-1 uppercase tracking-tight text-xs">We specialize in materials for:</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Tamil Nadu School Education syllabus structures (6th to 12th Std)</li>
+                            <li>TNTET & TRB State competitive board examination preparation packs</li>
+                            <li>Psychology and Pedagogy continuous development teaching sessions</li>
+                        </ul>
+                    </div>
+                `
+            },
+            contact: {
+                title: "Contact Us",
+                color: "bg-emerald-600",
+                html: `
+                    <p>We highly value your feedback, content suggestions, and technical inquiries. If you have questions regarding our documentation, curriculum streams, or discover issues using the site interface, please connect via our channels:</p>
+                    <div class="p-4 bg-slate-50 border rounded-2xl space-y-2 font-mono text-xs">
+                        <div class="flex items-center gap-2 text-slate-700">
+                            <i class="fa-solid fa-envelope text-slate-400 w-4"></i>
+                            <span>Email: <a href="mailto:tntet2025@gmail.com" class="text-blue-600 font-bold hover:underline">tntet2025@gmail.com</a></span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-700">
+                            <i class="fa-brands fa-youtube text-red-500 w-4"></i>
+                            <span>YouTube: <a href="https://www.youtube.com/@tnsedthanjavur" target="_blank" class="text-red-600 font-bold hover:underline">TNSED - THANJAVUR</a></span>
+                        </div>
+                    </div>
+                    <p class="italic text-slate-400 text-xs">We process and aim to respond directly to all verified email inquiries within a 48-hour operations window.</p>
+                `
+            },
+            disclaimer: {
+                title: "Disclaimer",
+                color: "bg-red-500",
+                html: `
+                    <p>All the information on this website - <span class="font-semibold text-slate-800">www.tnclassroom.com</span> - is published in good faith and for general information purposes only. The tnclassroom platform does not make any warranties about the completeness, reliability, and accuracy of this data layer.</p>
+                    <p class="font-semibold text-slate-800">Any action you take upon the information you discover on this website is strictly at your own operational risk. The tnclassroom team will not be held liable for any losses and/or damages in connection with website usage traces.</p>
+                `
+            }
+        };
+
+        function openComplianceModal(key) {
+            const config = COMPLIANCE_REGULATORY_MAP[key];
+            if (!config) return;
+
+            document.getElementById('compliance-title').innerText = config.title;
+            document.getElementById('compliance-body').innerHTML = config.html;
+
+            const indicator = document.getElementById('compliance-indicator');
+            indicator.className = `inline-block w-2.5 h-2.5 rounded-full ${config.color}`;
+
+            const modal = document.getElementById('compliance-modal');
+            const dialog = modal.querySelector('div');
+
+            modal.classList.remove('invisible');
+            modal.classList.add('opacity-100');
+            dialog.classList.remove('scale-95');
+            dialog.classList.add('scale-100');
+        }
+
+        function closeComplianceModal() {
+            const modal = document.getElementById('compliance-modal');
+            const dialog = modal.querySelector('div');
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('invisible');
+            dialog.classList.remove('scale-100');
+            dialog.classList.add('scale-95');
+        }
+
+        function toggleMobileAccordion(panelId, headerElement) {
+            const panel = document.getElementById(panelId);
+            const isOpen = headerElement.getAttribute('data-open') === 'true';
+
+            document.querySelectorAll('.mobile-accordion-content').forEach(p => p.style.maxHeight = null);
+            document.querySelectorAll('.mobile-accordion-header').forEach(h => h.setAttribute('data-open', 'false'));
+
+            if (!isOpen) {
+                headerElement.setAttribute('data-open', 'true');
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        }
+
+        function toggleFeedbackModal(show) {
+            const modal = document.getElementById('feedback-modal');
+            const dialog = modal.querySelector('div');
+            if (show) {
+                modal.classList.remove('invisible');
+                modal.classList.add('opacity-100');
+                dialog.classList.remove('scale-95');
+                dialog.classList.add('scale-100');
+            } else {
+                modal.classList.remove('opacity-100');
+                modal.classList.add('invisible');
+                dialog.classList.remove('scale-100');
+                dialog.classList.add('scale-95');
+            }
+        }
+
+        async function submitFeedbackToFirebase(event) {
+            event.preventDefault();
+            const btn = document.getElementById('fb-submit-btn');
+            btn.disabled = true;
+            btn.innerText = "SENDING...";
+
+            const name = document.getElementById('fb-name').value.trim();
+            const mobile = document.getElementById('fb-mobile').value.trim();
+            const email = document.getElementById('fb-email').value.trim();
+            const feedback = document.getElementById('fb-text').value.trim();
+
+            const generatedTimestamp = new Date().getTime();
+            const customFeedbackId = `feedback-${generatedTimestamp}`;
+
+            try {
+                if (!window.dbRef || !window.writeDoc) {
+                    throw new Error("SDK references not initialized.");
+                }
+
+                await window.writeDoc(window.setDocDoc(window.dbRef, "feedback", customFeedbackId), {
+                    feedbackId: customFeedbackId,
+                    name: name,
+                    mobileNumber: mobile || "Not Provided",
+                    emailAddress: email || "Not Provided",
+                    messageContent: feedback,
+                    submittedAt: new Date()
+                });
+
+                alert("Thank you! Your feedback has been logged securely.");
+                document.getElementById('native-feedback-form').reset();
+                toggleFeedbackModal(false);
+            } catch (error) {
+                console.error("Firebase write error: ", error);
+                alert("Database logging failed. Verify your active connection properties.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "SUBMIT FEEDBACK";
+            }
+        }
+
+        function routeToScores(event) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            const num = document.getElementById('homeMobileCheck').value.trim();
+            if (num.length !== 10) return alert("Please enter a valid 10-digit mobile sequence.");
+
+            const encodedNum = encodeURIComponent(num);
+            window.location.replace(`./results/?mobile=${encodedNum}`);
+        }
+
+        async function loadSharedSiteNavbar() {
+            try {
+                const res = await fetch(`./navbar.html?v=${new Date().getTime()}`);
+                if (res.ok) {
+                    document.getElementById('navbar-placeholder').innerHTML = await res.text();
+                    initializeGlobalNavigationHooks();
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function initializeGlobalNavigationHooks() {
+            document.removeEventListener('click', closeAllDropdowns);
+            document.addEventListener('click', closeAllDropdowns);
+        }
+
+        window.toggleNavigationMenu = (event, id) => {
+            event.stopPropagation();
+            const menu = document.getElementById(id);
+            if (!menu) return;
+            if (id.includes('mobile-')) {
+                const isHidden = menu.classList.contains('hidden');
+                document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+                if (isHidden) menu.classList.remove('hidden');
+            } else {
+                const isOpen = menu.classList.contains('dropdown-active');
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+                if (!isOpen) menu.classList.add('dropdown-active');
+            }
+        };
+
+        window.toggleMobileMenu = (open) => {
+            const d = document.getElementById('mobile-drawer');
+            const c = document.getElementById('drawer-content');
+            if (open) { d.classList.remove('invisible'); setTimeout(() => c.classList.remove('translate-x-full'), 10); }
+            else { c.classList.add('translate-x-full'); setTimeout(() => d.classList.add('invisible'), 300); }
+        };
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+            document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSharedSiteNavbar();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNTET Psychology &amp; Child Development Study Center | TN Classroom</title>
+    <meta name="description" content="TNTET Child Development, Pedagogy, and Educational Psychology study materials, theoretical notes, and interactive practice tests in Tamil and English.">
+
+    <script src="/tailwind.js"></script>
+    <link rel="stylesheet" href="/fontawesome.css">
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZZ985WL51"></script>
+    <script>
+    window.dataLayer = window.location.hostname === 'localhost' ? [] : (window.dataLayer || []);
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-MZZ985WL51', {
+        page_path: window.location.pathname,
+        cookie_flags: 'max-age=7200;Secure;SameSite=None'
+    });
+    </script>
+
+    <!-- Asynchronous MathJax configuration for modal reader -->
+    <script>
+    window.MathJax = {
+        tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true },
+        options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        .dropdown-menu { z-index: 50 !important; pointer-events: none; }
+        .dropdown-active { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; z-index: 50 !important; pointer-events: auto !important; }
+        .tamil-fix { font-family: 'Segoe UI', 'Latha', 'Apple Tamil', sans-serif !important; }
+
+        /* Force shrink WhatsApp floating widget on mobile screens */
+        @media (max-width: 768px) {
+            a[href*="wa.me"],
+            a[href*="whatsapp.com"],
+            [id*="whatsapp" i],
+            [class*="whatsapp" i],
+            [id*="wa-widget" i],
+            [class*="wa-widget" i],
+            [id*="wa_widget" i],
+            [class*="wa_widget" i] {
+                transform: scale(0.68) !important;
+                transform-origin: bottom right !important;
+                right: 8px !important;
+                bottom: 8px !important;
+            }
+        }
+
+        /* When the material modal reader is open, hide WhatsApp widget so it never blocks download/close buttons */
+        body.material-modal-open a[href*="wa.me"],
+        body.material-modal-open a[href*="whatsapp.com"],
+        body.material-modal-open [id*="whatsapp" i],
+        body.material-modal-open [class*="whatsapp" i],
+        body.material-modal-open [id*="wa-widget" i],
+        body.material-modal-open [class*="wa-widget" i] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen font-sans relative">
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- HEADER BLOCK WITH GOOGLE AUTH PROFILE & PLAN STATUS -->
+        <div class="bg-white border border-slate-100 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-black text-slate-900 sm:text-3xl flex items-center gap-2">
+                    <span class="p-2 bg-purple-50 text-purple-600 rounded-xl"><i class="fa-solid fa-brain"></i></span>
+                    TNTET Educational Psychology
+                </h1>
+                <p class="text-slate-500 text-sm mt-2 leading-relaxed max-w-3xl">
+                    Master Child Development, Pedagogy, and Educational Psychology for the TNTET Examination. Access structured sessions, native lecture notes modules, video content archives, and practice evaluations.
+                </p>
+            </div>
+
+            <!-- Dynamic Google Login & Subscription Badge -->
+            <div id="auth-container" class="shrink-0 flex items-center">
+                <!-- State 1: Signed Out -->
+                <button id="btn-login" onclick="handleGoogleSignIn()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-bold transition shadow-sm cursor-pointer">
+                    <i class="fa-brands fa-google text-sm"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <!-- State 2: Signed In User Badge -->
+                <div id="user-profile-badge" class="hidden items-center gap-2.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <div class="flex flex-col text-left max-w-[180px]">
+                        <span id="user-display-name" class="text-xs font-bold text-slate-800 leading-tight truncate">Candidate</span>
+                        <span id="user-display-email" class="text-[10px] font-mono text-slate-400 truncate"></span>
+                        <span id="user-plan-badge" class="text-[9px] font-black uppercase text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded w-fit mt-0.5">Checking...</span>
+                    </div>
+                    <button onclick="handleSignOut()" class="w-7 h-7 rounded-lg bg-white hover:bg-red-50 text-slate-400 hover:text-red-500 border border-slate-200 flex items-center justify-center transition cursor-pointer shrink-0" title="Sign Out">
+                        <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONDENSED TNTET PSYCHOLOGY OVERVIEW BLOCK -->
+        <article class="bg-white border border-slate-100 rounded-2xl p-5 sm:p-6 shadow-sm space-y-3 select-text text-slate-600 leading-relaxed text-xs sm:text-sm">
+            <div class="flex items-center gap-2 font-black uppercase tracking-wider text-purple-600 text-xs">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>TNTET Child Development &amp; Pedagogy</span>
+            </div>
+            <p>
+                Educational Psychology (<span class="tamil-fix">கல்வி உளவியல்</span>) forms the core foundation for both Paper 1 and Paper 2 of the Tamil Nadu Teacher Eligibility Test. This portal offers bilingual study notes, developmental theories, and scenario-based questions aligned with TRB benchmarks.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-medium text-slate-700">
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                    <strong class="text-purple-600 block">Theories &amp; Development (<span class="tamil-fix">வளர்ச்சிக் கோட்பாடுகள்</span>)</strong>
+                    Piaget, Vygotsky, Kohlberg, Erikson, and inclusive classroom practices.
+                </div>
+                <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                    <strong class="text-indigo-600 block">Learning &amp; Intelligence (<span class="tamil-fix">கற்றல் மற்றும் நுண்ணறிவு</span>)</strong>
+                    Conditioning theories, motivation concepts, defense mechanisms, and assessment.
+                </div>
+            </div>
+            <p class="text-[11px] text-slate-400 italic pt-1">
+                Select a topic below to access unit summaries, previous TRB questions, and timed mock tests.
+            </p>
+        </article>
+
+        <!-- CATEGORY FILTER BUTTONS -->
+        <div class="bg-white border border-slate-100 rounded-2xl p-5 shadow-sm space-y-3">
+            <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider block">
+                <i class="fa-solid fa-layer-group text-purple-600 mr-1"></i> Select Category / பிரிவு
+            </span>
+            <div id="category-tabs-container" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- SESSIONS CARD DECK -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[600px] content-start" id="sessions-master-deck">
+            <div class="col-span-full text-center py-16 text-slate-400 font-medium text-xs bg-white border border-slate-100 rounded-2xl shadow-sm h-fit">
+                <i class="fa-solid fa-circle-notch fa-spin text-purple-500 mr-1.5"></i> Mapping educational database tracks...
+            </div>
+        </div>
+    </main>
+
+    <!-- PRO ENROLLMENT MODAL (GOOGLE FORM WORKFLOW) -->
+    <div id="paywall-modal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-5 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center">
+                <span class="text-[10px] font-black uppercase text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-100 flex items-center gap-1">
+                    <i class="fa-solid fa-crown text-amber-500"></i> TNTET All-Subject PRO Pass
+                </span>
+                <button onclick="closePaywallModal()" class="w-7 h-7 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 hover:text-slate-700 transition cursor-pointer">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="space-y-1">
+                <h3 class="font-black text-slate-900 text-lg">Unlock PRO Sessions &amp; Tests</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Access all 20+ Psychology sessions, bilingual theoretical notes, and interactive model evaluations across all subjects.
+                </p>
+            </div>
+
+            <!-- Candidate Account Info Card -->
+            <div class="bg-purple-50/50 border border-purple-100 rounded-2xl p-4 text-left space-y-1.5">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Registered Account</span>
+                <div class="flex items-center gap-2 text-xs font-bold text-purple-900 truncate">
+                    <i class="fa-solid fa-circle-user text-purple-600"></i>
+                    <span id="modal-user-email" class="truncate font-mono">Not signed in</span>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-normal">
+                    Submit your access request through our official registration form. Access will be linked directly to your signed-in email.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5 pt-1">
+                <!-- Google Form External Link Button -->
+                <button onclick="openGoogleForm()" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-extrabold py-3.5 rounded-xl text-xs uppercase tracking-wider shadow-md hover:shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-solid fa-square-poll-horizontal text-sm"></i>
+                    <span>Fill Google Form to Unlock</span>
+                </button>
+
+                <!-- WhatsApp Support Assistance -->
+                <button onclick="openSupportWhatsApp()" class="w-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i>
+                    <span>Need Help? Contact Admin</span>
+                </button>
+
+                <button onclick="closePaywallModal()" class="text-xs text-slate-400 font-bold hover:underline cursor-pointer block w-full pt-1">
+                    Continue with Free Sessions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-2.5 text-xs font-bold transition-all duration-300 pointer-events-none opacity-0 translate-y-4">
+        <i class="fa-solid fa-circle-check text-purple-400 text-sm"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- MATERIAL READER MODAL (z-[70] ensures drawer overlays page elements) -->
+    <div id="material-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[70] flex justify-end invisible opacity-0 transition-all duration-300" onclick="closeMaterialModal()">
+        <div class="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col translate-x-full transition-transform duration-300 text-slate-900" id="material-drawer-content" onclick="event.stopPropagation()">
+
+            <div class="p-4 border-b border-slate-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50" id="modal-header-container">
+                <div>
+                    <span id="modal-session-badge" class="text-[9px] font-black text-purple-700 bg-purple-50 border border-purple-100 px-2 py-0.5 rounded uppercase tracking-wider">Session</span>
+                    <h2 id="modal-material-title" class="font-black text-slate-900 text-base tracking-tight mt-1 tamil-fix">Study Material Viewer</h2>
+                </div>
+                <div class="flex items-center gap-3 self-end sm:self-auto">
+                    <div class="flex items-center border border-slate-200 bg-white rounded-lg p-0.5 shadow-sm text-xs font-bold text-slate-600">
+                        <button onclick="adjustTextScale(-1)" class="w-7 h-7 hover:bg-slate-100 rounded flex items-center justify-center font-mono" title="Decrease Font size">A-</button>
+                        <button onclick="adjustTextScale(1)" class="w-7 h-7 hover:bg-slate-100 rounded flex items-center justify-center font-mono border-l border-slate-100" title="Increase Font size">A+</button>
+                    </div>
+                    <div class="flex items-center border border-slate-200 bg-white rounded-lg p-0.5 shadow-sm">
+                        <button onclick="setReaderTheme('light')" class="w-7 h-7 rounded flex items-center justify-center text-amber-500 hover:bg-slate-100" title="Light Mode"><i class="fa-solid fa-sun text-xs"></i></button>
+                        <button onclick="setReaderTheme('sepia')" class="w-7 h-7 rounded flex items-center justify-center text-amber-800 bg-amber-50 hover:bg-amber-100/60 font-serif font-bold text-xs" title="Sepia Eye Protection Mode">S</button>
+                        <button onclick="setReaderTheme('dark')" class="w-7 h-7 rounded flex items-center justify-center text-slate-400 hover:bg-slate-800" title="Dark Mode"><i class="fa-solid fa-moon text-xs"></i></button>
+                    </div>
+                    <button onclick="closeMaterialModal()" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border flex items-center justify-center text-slate-500 shadow-sm transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex-grow overflow-y-auto p-6 md:p-8 bg-white transition-colors duration-200" id="modal-material-body"></div>
+
+            <div class="p-4 border-t border-slate-200/60 bg-slate-50 flex items-center justify-between gap-3" id="modal-footer-container">
+                <button id="btn-download-material" onclick="triggerMaterialDownload()" class="hidden inline-flex items-center gap-2 px-4 py-2.5 bg-purple-700 hover:bg-purple-800 text-white rounded-xl text-xs font-black shadow transition uppercase tracking-wider cursor-pointer">
+                    <i class="fa-solid fa-download text-xs"></i>
+                    <span>Download Material</span>
+                </button>
+                <button onclick="closeMaterialModal()" class="px-5 py-2.5 bg-slate-950 text-white rounded-xl text-xs font-black shadow transition uppercase tracking-wider">Close Material</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGULATORY ADSENSE COMPLIANCE FOOTER LINKS -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-6 text-center text-xs mt-auto space-y-4">
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-bold text-slate-400">
+            <a href="/about-us.html" class="hover:text-purple-400 transition">About Us</a>
+            <a href="/terms.html" class="hover:text-purple-400 transition">Terms &amp; Conditions</a>
+            <a href="/privacy-policy.html" class="hover:text-purple-400 transition">Privacy Policy</a>
+            <a href="/refund-policy.html" class="hover:text-purple-400 transition">Refund Policy</a>
+            <a href="/contact-us.html" class="hover:text-purple-400 transition">Contact Us</a>
+        </nav>
+
+        <p>&copy; 2026 tnclassroom.com | A Professional Learning Platform for Students &amp; Teachers</p>
+    </footer>
+
+    <!-- RESILIENT FIREBASE AUTH -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signInWithRedirect,
+            getRedirectResult,
+            setPersistence,
+            indexedDBLocalPersistence,
+            browserLocalPersistence,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBW92t7GWAf6vIHdJ83n7Nz7Io3y2GArVw",
+            authDomain: "tnclassroom-mcq-new.firebaseapp.com",
+            projectId: "tnclassroom-mcq-new",
+            storageBucket: "tnclassroom-mcq-new.firebasestorage.app",
+            messagingSenderId: "808928665241",
+            appId: "1:808928665241:web:5a8a9e3f4ee5b885c9a208",
+            measurementId: "G-L059C061EY"
+        };
+
+        // Master Admin Sheet ID for fallback email verification
+        const ADMIN_SHEET_ID = "1Juvl9IbQUE8QSib6icD_8v4c36omfqCDDxn3v9Xn95Y";
+        const ADMIN_TAB_NAME = "tnc_admin";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+
+        setPersistence(auth, indexedDBLocalPersistence).catch(() => {
+            setPersistence(auth, browserLocalPersistence).catch(() => {});
+        });
+
+        window.firebaseDb = db;
+        window.currentUserPaidStatus = false;
+        window.currentAuthUser = null;
+
+        getRedirectResult(auth)
+            .then(async (result) => {
+                if (result && result.user) {
+                    await syncUserProfile(result.user);
+                }
+            })
+            .catch((err) => {
+                console.warn("Redirect auth info:", err.message);
+            });
+
+        window.handleGoogleSignIn = async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                if (result && result.user) {
+                    await syncUserProfile(result.user);
+                }
+            } catch (err) {
+                console.warn("Popup error, attempting redirect fallback:", err);
+                if (err.code === "auth/popup-blocked" || err.code === "auth/cancelled-popup-request") {
+                    try {
+                        await signInWithRedirect(auth, provider);
+                    } catch (fallbackErr) {
+                        alert("Sign-in issue: " + fallbackErr.message);
+                    }
+                } else if (err.code !== "auth/popup-closed-by-user") {
+                    alert("Sign-in issue: " + err.message);
+                }
+            }
+        };
+
+        window.handleSignOut = async () => {
+            await signOut(auth);
+            window.location.reload();
+        };
+
+        // Fallback verification against tnc_admin Google Sheet (Column C = Email)
+        async function verifyEmailInMasterSheet(cleanEmail) {
+            if (!cleanEmail) return false;
+            try {
+                const gvizUrl = `https://docs.google.com/spreadsheets/d/${ADMIN_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(ADMIN_TAB_NAME)}`;
+                // credentials: 'omit' bypasses multi-Gmail cookie conflicts on desktop Chrome
+                const res = await fetch(gvizUrl, { credentials: 'omit' });
+                const text = await res.text();
+                if (!text.includes("google.visualization.Query.setResponse")) return false;
+
+                const jsonString = text.substring(text.indexOf("(") + 1, text.lastIndexOf(")"));
+                const json = JSON.parse(jsonString);
+                const rows = json.table?.rows || [];
+
+                return rows.some(r => {
+                    const cellEmail = r.c?.[2]?.v ? String(r.c[2].v).trim().toLowerCase() : "";
+                    return cellEmail === cleanEmail;
+                });
+            } catch (e) {
+                console.warn("Master sheet fallback check failed:", e);
+                return false;
+            }
+        }
+
+        async function syncUserProfile(user) {
+            window.currentAuthUser = user;
+            const loginBtn = document.getElementById("btn-login");
+            const profileBadge = document.getElementById("user-profile-badge");
+            const nameLabel = document.getElementById("user-display-name");
+            const emailLabel = document.getElementById("user-display-email");
+            const planBadge = document.getElementById("user-plan-badge");
+            const modalEmail = document.getElementById("modal-user-email");
+
+            if (loginBtn) loginBtn.classList.add("hidden");
+            if (profileBadge) {
+                profileBadge.classList.remove("hidden");
+                profileBadge.classList.add("flex");
+            }
+            if (nameLabel) {
+                nameLabel.innerText = (user.displayName || user.email || "Candidate").split(" ")[0];
+            }
+            if (emailLabel) {
+                emailLabel.innerText = user.email || "";
+            }
+            if (modalEmail) {
+                modalEmail.innerText = user.email || "Candidate";
+            }
+
+            let isProUser = false;
+            const cleanEmail = (user.email || "").trim().toLowerCase();
+
+            try {
+                // 1. Check primary Firestore user document by UID
+                const userRef = doc(db, "users", user.uid);
+                let userDoc = await getDoc(userRef);
+
+                if (!userDoc.exists()) {
+                    await setDoc(userRef, {
+                        uid: user.uid,
+                        displayName: user.displayName || "",
+                        email: cleanEmail,
+                        isPaid: false,
+                        plan: "free",
+                        createdAt: new Date()
+                    });
+                    userDoc = await getDoc(userRef);
+                }
+
+                const data = userDoc.data();
+                const expiry = data.subscriptionExpiresAt ? data.subscriptionExpiresAt.toDate() : null;
+                const notExpired = !expiry || expiry > new Date();
+
+                if (data.isPaid === true && notExpired) {
+                    isProUser = true;
+                }
+
+                // 2. If not marked paid on UID doc, check if any other Firestore user doc with this email is paid
+                if (!isProUser && cleanEmail) {
+                    const qEmail = query(collection(db, "users"), where("email", "==", cleanEmail));
+                    const emailSnaps = await getDocs(qEmail);
+                    emailSnaps.forEach(d => {
+                        const dData = d.data();
+                        const dExp = dData.subscriptionExpiresAt ? dData.subscriptionExpiresAt.toDate() : null;
+                        if (dData.isPaid === true && (!dExp || dExp > new Date())) {
+                            isProUser = true;
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Firestore user sync error:", err);
+            }
+
+            // 3. Fallback: Check tnc_admin Google Sheet directly by email
+            if (!isProUser && cleanEmail) {
+                isProUser = await verifyEmailInMasterSheet(cleanEmail);
+            }
+
+            window.currentUserPaidStatus = isProUser;
+
+            if (planBadge) {
+                if (window.currentUserPaidStatus) {
+                    planBadge.innerText = "PRO";
+                    planBadge.className = "text-[9px] font-black uppercase text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded w-fit mt-0.5";
+                } else {
+                    planBadge.innerText = "FREE";
+                    planBadge.className = "text-[9px] font-black uppercase text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded w-fit mt-0.5";
+                }
+            }
+
+            if (typeof renderActiveSessionsDeck === "function") {
+                renderActiveSessionsDeck();
+            }
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                await syncUserProfile(user);
+            } else {
+                window.currentAuthUser = null;
+                window.currentUserPaidStatus = false;
+                const loginBtn = document.getElementById("btn-login");
+                const profileBadge = document.getElementById("user-profile-badge");
+                const modalEmail = document.getElementById("modal-user-email");
+
+                if (loginBtn) loginBtn.classList.remove("hidden");
+                if (profileBadge) {
+                    profileBadge.classList.add("hidden");
+                    profileBadge.classList.remove("flex");
+                }
+                if (modalEmail) modalEmail.innerText = "Not signed in";
+
+                if (typeof renderActiveSessionsDeck === "function") {
+                    renderActiveSessionsDeck();
+                }
+            }
+        });
+    </script>
+
+    <!-- CORE PORTAL & GOOGLE FORM MODAL SCRIPTS -->
+    <script>
+        const DATABASE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRxrNjhYpkr5ZNT3WvwWMS8kZLlzocCLiEFBJm68HanMXEfajPTWW9Aus26pAWTXQil2MWvtNUbYHS4/pub?gid=116569776&single=true&output=csv";
+
+        // Configured Google Form and Entry ID
+        const GOOGLE_FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSct4oK6-cQX9Q4UNQFG50Y2DR77rJGc0Cj5m-K-xT9KJM-ypg/viewform";
+        const EMAIL_ENTRY_ID = "entry.946554793";
+        const ADMIN_WHATSAPP = "918825810937";
+
+        let masterDatabaseRecords = [];
+        let globallySelectedCategory = "ALL";
+
+        let currentMaterialUrl = "";
+        let currentMaterialTitle = "";
+        let currentMaterialType = "";
+
+        // Enforce shrinking of the floating WhatsApp button via DOM styles
+        function applyMobileWaWidgetShrink() {
+            if (window.innerWidth <= 768) {
+                const waTargets = document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp.com"], [id*="whatsapp" i], [class*="whatsapp" i]');
+                waTargets.forEach(el => {
+                    let container = el;
+                    if (el.parentElement && el.parentElement !== document.body && window.getComputedStyle(el.parentElement).position === 'fixed') {
+                        container = el.parentElement;
+                    }
+                    container.style.setProperty('transform', 'scale(0.68)', 'important');
+                    container.style.setProperty('transform-origin', 'bottom right', 'important');
+                    container.style.setProperty('right', '8px', 'important');
+                    container.style.setProperty('bottom', '8px', 'important');
+                });
+            }
+        }
+
+        function showDownloadButton() {
+            const btn = document.getElementById('btn-download-material');
+            if (btn) btn.classList.remove('hidden');
+        }
+
+        function hideDownloadButton() {
+            const btn = document.getElementById('btn-download-material');
+            if (btn) btn.classList.add('hidden');
+        }
+
+        window.triggerMaterialDownload = function() {
+            if (!currentMaterialUrl) return;
+
+            const safeFilename = (currentMaterialTitle || "TNTET_Psychology_Study_Material")
+                .replace(/[^a-zA-Z0-9_\u0B80-\u0BFF\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '_');
+
+            if (currentMaterialType === 'pdf') {
+                const a = document.createElement('a');
+                a.href = currentMaterialUrl;
+                a.download = `${safeFilename}.pdf`;
+                a.target = '_blank';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            } else {
+                const textNode = document.getElementById('material-text-node');
+                const content = textNode ? textNode.innerText : "";
+                if (!content) return alert("Material content not ready to download.");
+
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeFilename}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        };
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msg = document.getElementById('toast-msg');
+            if (!toast || !msg) return;
+
+            msg.innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2800);
+        }
+
+        window.closePaywallModal = () => {
+            const modal = document.getElementById('paywall-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.openGoogleForm = () => {
+            let finalUrl = GOOGLE_FORM_BASE_URL;
+            if (window.currentAuthUser && window.currentAuthUser.email) {
+                const userEmail = encodeURIComponent(window.currentAuthUser.email);
+                finalUrl += `?usp=pp_url&${EMAIL_ENTRY_ID}=${userEmail}`;
+            }
+            window.open(finalUrl, "_blank");
+        };
+
+        window.openSupportWhatsApp = () => {
+            const candidateEmail = window.currentAuthUser?.email || "Not Signed In";
+            const candidateName = window.currentAuthUser?.displayName || "Candidate";
+            const text = `*TNTET PRO Access Enquiry*\nName: ${candidateName}\nEmail: ${candidateEmail}\nRequesting guidance for PRO access unlocking.`;
+            window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank");
+        };
+
+        function parseCsvRows(text) {
+            let lines = []; let row = []; let cell = ''; let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                let c = text[i];
+                if (c === '"') { inQuotes = !inQuotes; }
+                else if (c === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+                else if ((c === '\n' || c === '\r') && !inQuotes) {
+                    row.push(cell.trim());
+                    if (row.length > 0 && row.some(x => x !== '')) lines.push(row);
+                    row = []; cell = '';
+                    if (c === '\r' && text[i+1] === '\n') i++;
+                } else { cell += c; }
+            }
+            if (cell || row.length > 0) { row.push(cell.trim()); lines.push(row); }
+            return lines;
+        }
+
+        async function bootTntetPortal() {
+            try {
+                const res = await fetch(DATABASE_CSV_URL);
+                if (!res.ok) throw new Error("Database network stream offline.");
+                const txt = await res.text();
+
+                const lines = parseCsvRows(txt);
+                const dataRows = lines.slice(1);
+
+                masterDatabaseRecords = [];
+
+                dataRows.forEach((cols, index) => {
+                    if (!cols || cols.length < 2 || !cols[1]) return;
+
+                    let sessionNo = cols[0] ? cols[0].replace(/^"|"$/g, '').trim() : '';
+                    let topicName = cols[1] ? cols[1].replace(/^"|"$/g, '').trim() : '';
+                    let pdfPath   = cols[2] ? cols[2].replace(/^"|"$/g, '').replace(/^\.\//, '').trim() : '#';
+                    let videoLink = cols[3] ? cols[3].replace(/^"|"$/g, '').trim() : '#';
+                    let mcqRouter = cols[4] ? cols[4].replace(/^"|"$/g, '').trim() : '#';
+                    let category  = cols[5] ? cols[5].replace(/^"|"$/g, '').trim() : 'Psychology';
+
+                    masterDatabaseRecords.push({
+                        id: index,
+                        session: sessionNo,
+                        topic: topicName,
+                        pdfUrl: pdfPath,
+                        videoUrl: videoLink,
+                        mcqUrl: mcqRouter,
+                        subject: category
+                    });
+                });
+
+                masterDatabaseRecords.sort((a, b) => {
+                    const numA = parseInt(a.session.replace(/\D/g, '')) || 0;
+                    const numB = parseInt(b.session.replace(/\D/g, '')) || 0;
+                    return numA - numB;
+                });
+
+                buildCategoryTabs();
+            } catch (error) {
+                console.error("TNTET portal core boot crash:", error);
+            }
+        }
+
+        function buildCategoryTabs() {
+            const container = document.getElementById('category-tabs-container');
+            const categories = [...new Set(masterDatabaseRecords.map(x => x.subject))].filter(Boolean);
+            container.innerHTML = "";
+
+            const allBtn = document.createElement('button');
+            allBtn.className = `px-4 py-2 rounded-xl text-xs font-extrabold border transition shadow-sm ${globallySelectedCategory === 'ALL' ? 'bg-purple-950 text-white border-purple-950 scale-[1.02]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`;
+            allBtn.innerText = "Show All / அனைத்தும்";
+            allBtn.onclick = () => {
+                globallySelectedCategory = "ALL";
+                buildCategoryTabs();
+            };
+            container.appendChild(allBtn);
+
+            categories.forEach((cat) => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-xs font-extrabold border transition shadow-sm ${cat === globallySelectedCategory ? 'bg-purple-950 text-white border-purple-950 scale-[1.02]' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}`;
+                btn.innerText = cat;
+                btn.onclick = () => {
+                    globallySelectedCategory = cat;
+                    buildCategoryTabs();
+                };
+                container.appendChild(btn);
+            });
+            renderActiveSessionsDeck();
+        }
+
+        function renderActiveSessionsDeck() {
+            const deck = document.getElementById('sessions-master-deck');
+            if (!deck) return;
+            deck.innerHTML = "";
+
+            const matchedRows = globallySelectedCategory === "ALL"
+                ? masterDatabaseRecords
+                : masterDatabaseRecords.filter(x => x.subject === globallySelectedCategory);
+
+            if (matchedRows.length === 0) {
+                deck.innerHTML = `<div class="col-span-full p-6 bg-white border border-slate-200 rounded-2xl text-center text-xs font-bold text-slate-400 h-fit">No learning tracks available for this filter.</div>`;
+                return;
+            }
+
+            matchedRows.forEach(row => {
+                const sessionNum = parseInt(row.session.replace(/\D/g, '')) || 0;
+                const isFreeSession = (sessionNum === 1);
+                const isUnlocked = isFreeSession || (window.currentUserPaidStatus === true);
+
+                const hasVideo = row.videoUrl !== '#';
+                const hasMcq = row.mcqUrl !== '#';
+                let formattedTopic = row.topic.replace(/\r?\n/g, '<br>');
+
+                const card = document.createElement('div');
+                card.className = `group bg-white border border-slate-200/80 border-l-4 ${isUnlocked ? 'border-l-purple-600' : 'border-l-amber-500'} rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden select-none h-fit`;
+
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-black tracking-wider uppercase font-mono ${isUnlocked ? 'text-purple-600 bg-purple-50 border-purple-100' : 'text-amber-700 bg-amber-50 border-amber-200'} border px-2 py-0.5 rounded">
+                                    ${row.session}
+                                </span>
+                                <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded flex items-center gap-1">
+                                    <i class="fa-solid fa-brain text-purple-600"></i> ${row.subject}
+                                </span>
+                                ${!isUnlocked ? `
+                                <span class="text-[9px] font-black uppercase text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded flex items-center gap-1">
+                                    <i class="fa-solid fa-lock text-[8px]"></i> PRO
+                                </span>` : `
+                                <span class="text-[9px] font-black uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                                    ${isFreeSession ? 'FREE' : 'UNLOCKED'}
+                                </span>`}
+                            </div>
+                            <button onclick="shareTopicCard(event, '${row.session}', '${row.topic.replace(/'/g, "\\'")}', '${row.subject}')" class="text-slate-400 hover:text-purple-600 p-1 rounded-lg hover:bg-purple-50 transition cursor-pointer" title="Share Topic Link">
+                                <i class="fa-solid fa-share-nodes text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card Body Click -->
+                        <div class="flex items-start gap-3 pt-1 cursor-pointer" onclick="${isUnlocked ? `openMaterialModal('${row.pdfUrl}', '${row.topic.replace(/'/g, "\\'")}', '${row.session}')` : `promptSubscription('${row.session}')`}">
+                            <div class="w-11 h-11 rounded-xl ${isUnlocked ? 'bg-purple-50 text-purple-600 group-hover:bg-purple-600' : 'bg-amber-50 text-amber-600 group-hover:bg-amber-600'} border border-slate-200/40 flex items-center justify-center font-bold text-lg shrink-0 group-hover:text-white transition-colors duration-200 shadow-sm">
+                                <i class="${isUnlocked ? 'fa-solid fa-book-open' : 'fa-solid fa-lock'}"></i>
+                            </div>
+                            <div class="space-y-0.5 flex-grow">
+                                <h3 class="font-black text-slate-900 text-base tracking-tight leading-snug group-hover:text-purple-600 transition-colors tamil-fix">
+                                    ${formattedTopic}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <!-- Direct Notes Link -->
+                        <div class="pt-2 space-y-1.5 border-t border-slate-100">
+                            ${isUnlocked ? `
+                            <button onclick="openMaterialModal('${row.pdfUrl}', '${row.topic.replace(/'/g, "\\'")}', '${row.session}')" class="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-purple-600 transition text-left w-full cursor-pointer py-1">
+                                <i class="fa-solid fa-file-lines text-purple-600 text-sm w-4 text-center"></i> Study Material
+                            </button>` : `
+                            <button onclick="promptSubscription('${row.session}')" class="flex items-center gap-2 text-xs font-bold text-slate-400 hover:text-amber-600 transition text-left w-full cursor-pointer py-1">
+                                <i class="fa-solid fa-lock text-amber-500 text-sm w-4 text-center"></i> Study Material (Pro Only)
+                            </button>`}
+
+                            ${hasVideo ? `
+                            <a href="${row.videoUrl}" target="_blank" class="flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-red-600 transition py-1">
+                                <i class="fa-brands fa-youtube text-red-500 text-sm w-4 text-center"></i> Video Lesson
+                            </a>` : `
+                            <span class="flex items-center gap-2 text-xs font-bold text-slate-300 cursor-not-allowed py-1">
+                                <i class="fa-brands fa-youtube text-slate-200 text-sm w-4 text-center"></i> Video Class (Coming Soon)
+                            </span>`}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Action Launch CTA -->
+                    <div class="mt-4 pt-3 border-t border-slate-100">
+                        ${isUnlocked ? (
+                            hasMcq ? `
+                            <a href="${row.mcqUrl}" target="_blank" class="w-full text-center bg-purple-900 hover:bg-purple-950 text-white font-black text-xs py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2 uppercase tracking-wider">
+                                <i class="fa-solid fa-bolt text-amber-400"></i> ONLINE TEST
+                            </a>` : `
+                            <button disabled class="w-full text-center bg-slate-100 text-slate-400 font-bold text-xs py-2.5 rounded-xl block uppercase tracking-wider cursor-not-allowed border border-slate-200/40">
+                                Quiz Evaluation Prep
+                            </button>`
+                        ) : `
+                        <button onclick="promptSubscription('${row.session}')" class="w-full text-center bg-amber-500 hover:bg-amber-600 text-white font-black text-xs py-2.5 rounded-xl transition shadow flex items-center justify-center gap-2 uppercase tracking-wider cursor-pointer">
+                            <i class="fa-solid fa-lock text-white"></i> Unlock ONLINE TEST
+                        </button>`}
+                    </div>
+                `;
+                deck.appendChild(card);
+            });
+        }
+
+        window.promptSubscription = (sessionName) => {
+            if (!window.currentAuthUser) {
+                alert(`Please sign in with Google to access ${sessionName}.`);
+                if (typeof window.handleGoogleSignIn === 'function') {
+                    window.handleGoogleSignIn();
+                }
+            } else {
+                const modal = document.getElementById('paywall-modal');
+                const modalEmail = document.getElementById('modal-user-email');
+                if (modalEmail) modalEmail.innerText = window.currentAuthUser.email || "Candidate";
+                if (modal) modal.classList.remove('hidden');
+            }
+        };
+
+        function shareTopicCard(event, sessionNo, topicTitle, cardSubject) {
+            event.stopPropagation();
+            const formattedTitle = topicTitle.replace(/<br>/g, ' ').trim();
+            const cleanCurrentUrl = window.location.href.split('?')[0];
+            const targetShareUrl = `${cleanCurrentUrl}?session=${encodeURIComponent(sessionNo)}`;
+            const contextText = `📚 *TNTET ${cardSubject}* \n📌 *${sessionNo}*: ${formattedTitle}\n\n👇 Study Link:\n${targetShareUrl}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: `TNTET - ${sessionNo}`,
+                    text: contextText,
+                    url: targetShareUrl
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(contextText).then(() => {
+                    showToast(`Share link copied for ${sessionNo}!`);
+                }).catch(() => {
+                    legacyCopyFallback(contextText, sessionNo);
+                });
+            } else {
+                legacyCopyFallback(contextText, sessionNo);
+            }
+        }
+
+        function legacyCopyFallback(text, sessionNo) {
+            const dummyInput = document.createElement('textarea');
+            document.body.appendChild(dummyInput);
+            dummyInput.value = text;
+            dummyInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummyInput);
+            showToast(`Share link copied for ${sessionNo}!`);
+        }
+
+        let currentTextScale = 16;
+        let currentActiveTheme = 'light';
+
+        const themeStyles = {
+            light: { bodyBg: 'bg-white', text: 'text-slate-800', border: 'border-slate-200/60', headerBg: 'bg-slate-50', headerText: 'text-slate-900', btnBg: 'bg-slate-950', btnText: 'text-white' },
+            sepia: { bodyBg: 'bg-[#f4ecd8]', text: 'text-[#5b4636]', border: 'border-[#e4d8bc]', headerBg: 'bg-[#eae0c6]', headerText: 'text-[#433225]', btnBg: 'bg-[#433225]', btnText: 'text-[#f4ecd8]' },
+            dark:  { bodyBg: 'bg-slate-950', text: 'text-slate-200', border: 'border-slate-800', headerBg: 'bg-slate-900', headerText: 'text-white', btnBg: 'bg-slate-800', btnText: 'text-slate-200' }
+        };
+
+        async function openMaterialModal(fileUrl, unitName, unitNo) {
+            document.body.classList.add('material-modal-open');
+
+            const modal = document.getElementById('material-modal');
+            const drawer = document.getElementById('material-drawer-content');
+            const body = document.getElementById('modal-material-body');
+
+            hideDownloadButton();
+            currentMaterialTitle = `${unitNo}_${unitName}`;
+
+            document.getElementById('modal-material-title').innerHTML = unitName.replace(/\r?\n/g, ' - ');
+            document.getElementById('modal-session-badge').innerText = unitNo;
+
+            modal.style.setProperty('display', 'flex', 'important');
+            modal.classList.remove('invisible');
+            modal.classList.add('opacity-100');
+            drawer.classList.remove('translate-x-full');
+            drawer.style.transform = 'none';
+
+            let processedUrl = fileUrl.trim();
+            if (!processedUrl.startsWith('http') && !processedUrl.startsWith('/') && !processedUrl.startsWith('.')) {
+                processedUrl = `./${processedUrl}`;
+            }
+
+            currentMaterialUrl = processedUrl;
+
+            if (processedUrl.toLowerCase().endsWith('.pdf')) {
+                currentMaterialType = 'pdf';
+                body.innerHTML = `
+                    <div class="w-full h-[73vh] rounded-xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
+                        <object data="${processedUrl}" type="application/pdf" class="w-full h-full">
+                            <iframe src="${processedUrl}" class="w-full h-full border-0">
+                                <div class="p-4 text-center text-xs font-bold text-slate-500">
+                                    Unable to preview PDF document directly.
+                                    <a href="${processedUrl}" target="_blank" class="text-purple-600 underline block mt-1">Click here to open or download instead</a>
+                                </div>
+                            </iframe>
+                        </object>
+                    </div>
+                `;
+                setReaderTheme(currentActiveTheme);
+                showDownloadButton();
+            } else {
+                currentMaterialType = 'text';
+                body.innerHTML = `<div class="text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-circle-notch fa-spin mr-2"></i>Loading text material...</div>`;
+                try {
+                    const res = await fetch(processedUrl);
+                    if (!res.ok) throw new Error(`Status: ${res.status}`);
+                    const rawText = await res.text();
+
+                    body.innerHTML = `
+                        <pre id="material-text-node" class="font-sans leading-relaxed tracking-wide whitespace-pre-wrap select-text tamil-fix" style="font-size: ${currentTextScale}px;"></pre>
+                    `;
+
+                    const textContainer = document.getElementById('material-text-node');
+                    let cleanHtmlContent = rawText.replace(/[\u0b80-\u0bff]+/g, (match) => `<span class="tamil-fix font-medium">${match}</span>`);
+                    textContainer.innerHTML = cleanHtmlContent;
+
+                    setReaderTheme(currentActiveTheme);
+
+                    if (window.MathJax && window.MathJax.typesetPromise) {
+                        window.MathJax.typesetPromise([textContainer]);
+                    }
+
+                    showDownloadButton();
+                } catch(e) {
+                    console.error(e);
+                    hideDownloadButton();
+                    body.innerHTML = `
+                        <div class="p-5 bg-red-50 text-red-700 text-xs font-bold rounded-2xl border border-red-100 text-center">
+                            <i class="fa-solid fa-circle-exclamation mr-1.5"></i> Unable to load the requested notes asset.<br>
+                            <span class="font-mono text-[10px] text-slate-400 block mt-1">Check file name or path accuracy: ${processedUrl}</span>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function adjustTextScale(delta) {
+            currentTextScale = Math.max(14, Math.min(26, currentTextScale + delta));
+            const textNode = document.getElementById('material-text-node');
+            if (textNode) textNode.style.fontSize = `${currentTextScale}px`;
+        }
+
+        function setReaderTheme(themeKey) {
+            currentActiveTheme = themeKey;
+            const styleMap = themeStyles[themeKey];
+
+            const drawer = document.getElementById('material-drawer-content');
+            const header = document.getElementById('modal-header-container');
+            const body = document.getElementById('modal-material-body');
+            const footer = document.getElementById('modal-footer-container');
+            const footerCloseBtn = document.querySelector('#modal-footer-container button:last-child');
+            const textNode = document.getElementById('material-text-node');
+
+            if (drawer) drawer.className = `w-full max-w-2xl ${styleMap.bodyBg} h-full shadow-2xl flex flex-col translate-x-full text-slate-900 ${styleMap.headerText}`;
+            if (header) header.className = `p-4 border-b ${styleMap.border} flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${styleMap.headerBg}`;
+            if (body) body.className = `flex-grow overflow-y-auto p-6 md:p-8 ${styleMap.bodyBg} transition-colors duration-200`;
+            if (footer) footer.className = `p-4 border-t ${styleMap.border} ${styleMap.headerBg} flex items-center justify-between gap-3`;
+            if (footerCloseBtn) footerCloseBtn.className = `px-5 py-2.5 ${styleMap.btnBg} ${styleMap.btnText} rounded-xl text-xs font-black shadow transition uppercase tracking-wider`;
+            if (textNode) textNode.className = `font-sans leading-relaxed tracking-wide whitespace-pre-wrap select-text tamil-fix ${styleMap.text}`;
+        }
+
+        function closeMaterialModal() {
+            document.body.classList.remove('material-modal-open');
+            hideDownloadButton();
+            const modal = document.getElementById('material-modal');
+            const drawer = document.getElementById('material-drawer-content');
+
+            drawer.classList.add('translate-x-full');
+            drawer.style.transform = '';
+
+            modal.classList.remove('opacity-100');
+            modal.classList.add('invisible');
+            modal.style.display = 'none';
+
+            applyMobileWaWidgetShrink();
+        }
+
+        async function loadSharedSiteNavbar() {
+            try {
+                const res = await fetch(`../navbar.html?v=${new Date().getTime()}`);
+                if (res.ok) {
+                    document.getElementById('navbar-placeholder').innerHTML = await res.text();
+                    initializeGlobalNavigationHooks();
+                }
+            } catch (e) { console.error("Navigation setup blocked:", e); }
+        }
+
+        function initializeGlobalNavigationHooks() {
+            document.removeEventListener('click', closeAllDropdowns);
+            document.addEventListener('click', closeAllDropdowns);
+        }
+
+        window.toggleNavigationMenu = (event, targetMenuId) => {
+            event.stopPropagation();
+            const targetMenu = document.getElementById(targetMenuId);
+            if (!targetMenu) return;
+
+            const isMobileElement = targetMenuId.includes('mobile-');
+
+            if (isMobileElement) {
+                const isCurrentlyHidden = targetMenu.classList.contains('hidden');
+                document.querySelectorAll('[id*="mobile-menu-"]').forEach(menu => menu.classList.add('hidden'));
+                if (isCurrentlyHidden) targetMenu.classList.remove('hidden');
+            } else {
+                const isCurrentlyOpen = targetMenu.classList.contains('dropdown-active');
+                document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('dropdown-active'));
+                if (!isCurrentlyOpen) targetMenu.classList.add('dropdown-active');
+            }
+        };
+
+        window.toggleMobileMenu = (open) => {
+            const drawer = document.getElementById('mobile-drawer');
+            const content = document.getElementById('drawer-content');
+            if (!drawer || !content) return;
+
+            if (open) {
+                drawer.classList.remove('invisible');
+                setTimeout(() => content.classList.remove('translate-x-full'), 10);
+            } else {
+                content.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('invisible'), 300);
+            }
+        };
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('dropdown-active'));
+            document.querySelectorAll('[id*="mobile-menu-"]').forEach(menu => menu.classList.add('hidden'));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSharedSiteNavbar();
+            bootTntetPortal();
+
+            // Run shrink adjustments after widget initialization
+            setTimeout(applyMobileWaWidgetShrink, 600);
+            setTimeout(applyMobileWaWidgetShrink, 1500);
+        });
+
+        window.addEventListener('resize', applyMobileWaWidgetShrink);
+    </script>
+    <!-- Floating WhatsApp Community Widget -->
+    <script src="/whatsapp-widget.js"></script>
+</body>
+</html>

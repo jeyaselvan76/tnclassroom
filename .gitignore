@@ -1,0 +1,5 @@
+
+*.apk
+*.aab
+*.zip
+node_modules/
