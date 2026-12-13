@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODEL TESTS – TNTET &amp; NMMS Online Practice | TN Classroom</title>
+    <meta name="description" content="Attempt online MCQ Model Tests for TNTET (Paper 1 &amp; Paper 2) and NMMS (MAT &amp; SAT Full Tests) with instant score tracking on TN Classroom.">
+
+    <!-- Identical Asset Loading Order to index.html -->
+    <script src="/tailwind.js" onerror="this.onerror=null;this.src='https://cdn.tailwindcss.com';"></script>
+    <link rel="stylesheet" href="/fontawesome.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';">
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MZZ985WL51"></script>
+    <script>
+      window.dataLayer = window.location.hostname === 'localhost' ? [] : (window.dataLayer || []);
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-MZZ985WL51', {
+        page_path: window.location.pathname,
+        cookie_flags: 'max-age=7200;Secure;SameSite=None'
+      });
+    </script>
+
+    <style>
+        body { -webkit-tap-highlight-color: transparent; font-family: sans-serif; background-color: #f8fafc; }
+        .tamil-fix { font-family: 'Segoe UI', 'Latha', sans-serif !important; }
+
+        /* Exact Navbar Dropdown Rules from index.html */
+        .dropdown-menu { z-index: 50 !important; pointer-events: none; }
+        .dropdown-active { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; z-index: 50 !important; pointer-events: auto !important; }
+
+        /* Card & Button Helpers */
+        .mt-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .mt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 900px) {
+            .mt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        .mt-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .mt-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.08);
+        }
+        .mt-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .mt-btn-primary:hover { background-color: #172554; }
+        .mt-btn-emerald {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #047857;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .mt-btn-emerald:hover { background-color: #065f46; }
+        .mt-btn-disabled {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            border: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative">
+
+    <!-- Top Navigation Menu Pipeline Placeholder (Same as index.html) -->
+    <div id="navbar-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-8 space-y-8 pb-24">
+
+        <!-- Breadcrumb & Header Banner -->
+        <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-900/40 relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-52 h-52 bg-cyan-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] font-bold text-indigo-200">
+                        <a href="/" class="hover:text-white transition"><i class="fa-solid fa-house mr-1"></i> Home</a>
+                        <span>/</span>
+                        <span class="text-cyan-300">MODEL TESTS</span>
+                    </nav>
+                    <span id="liveSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 text-[10px] font-bold tracking-wider uppercase">
+                        <i class="fa-solid fa-rotate fa-spin"></i> Syncing Sheets...
+                    </span>
+                </div>
+
+                <div class="pt-1">
+                    <h1 class="text-2xl md:text-3xl font-black tracking-tight text-white flex items-center gap-2.5">
+                        <span class="w-10 h-10 rounded-2xl bg-indigo-500/30 border border-indigo-400/30 flex items-center justify-center text-cyan-300 text-lg">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        </span>
+                        <span>MODEL TESTS</span>
+                    </h1>
+                    <p class="text-slate-300 text-xs md:text-sm mt-2 max-w-2xl leading-relaxed">
+                        Select an exam tab below to attempt online MCQ Model Tests for <strong>TNTET (Paper 1 &amp; Paper 2)</strong> and <strong>NMMS (MAT &amp; SAT Full Tests)</strong>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRIMARY EXAM TABS: TNTET vs NMMS -->
+        <section aria-label="Exam Selection Tabs" class="grid grid-cols-2 gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" id="tabBtn-TNTET" onclick="switchExamTab('TNTET')" class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-[#1e3a8a] text-white shadow-md transition cursor-pointer">
+                <i class="fa-solid fa-chalkboard-user text-cyan-300 text-base"></i>
+                <span>TNTET Model Tests</span>
+                <span id="tntetTabCount" class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">0</span>
+            </button>
+
+            <button type="button" id="tabBtn-NMMS" onclick="switchExamTab('NMMS')" class="flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                <i class="fa-solid fa-graduation-cap text-emerald-600 text-base"></i>
+                <span>NMMS Model Tests</span>
+                <span id="nmmsTabCount" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-extrabold">0</span>
+            </button>
+        </section>
+
+        <!-- Sheet Connection Alert Banner -->
+        <div id="sheetErrorBanner" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 text-xs flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+            <div>
+                <p class="font-black">Unable to load live tests from Google Sheet</p>
+                <p id="sheetErrorText" class="mt-0.5 text-amber-800">Please verify the Google Sheet is shared as "Anyone with the link (Viewer)".</p>
+            </div>
+        </div>
+
+        <!-- Sub-Filter & Search Bar -->
+        <section class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div class="flex flex-wrap items-center gap-2" id="subFilterPillGroup"></div>
+
+                <div class="text-xs font-bold text-slate-500">
+                    Showing <span id="testsCount" class="text-indigo-700 font-black">0</span> Model Tests
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div id="searchColWrapper" class="sm:col-span-6 relative">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="searchInput" oninput="renderActiveTabTests()" placeholder="Search by Test No (e.g. 201), Class, or Subject..." class="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 placeholder-slate-400 outline-none focus:border-indigo-500 focus:bg-white transition">
+                </div>
+
+                <div id="subjectColWrapper" class="sm:col-span-4">
+                    <select id="subjectFilter" onchange="renderActiveTabTests()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none focus:border-indigo-500 focus:bg-white transition">
+                        <option value="ALL">All Subjects</option>
+                    </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <button type="button" onclick="resetFilters()" class="w-full py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Skeleton -->
+        <div id="loadingSkeleton" class="mt-grid">
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 animate-pulse">
+                <div class="flex justify-between">
+                    <div class="h-5 w-20 bg-slate-200 rounded-lg"></div>
+                    <div class="h-5 w-16 bg-slate-200 rounded-lg"></div>
+                </div>
+                <div class="h-6 w-3/4 bg-slate-200 rounded-lg"></div>
+                <div class="h-5 w-1/2 bg-slate-100 rounded-lg"></div>
+                <div class="h-10 w-full bg-slate-200 rounded-xl mt-4"></div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 animate-pulse hidden sm:block">
+                <div class="flex justify-between">
+                    <div class="h-5 w-20 bg-slate-200 rounded-lg"></div>
+                    <div class="h-5 w-16 bg-slate-200 rounded-lg"></div>
+                </div>
+                <div class="h-6 w-3/4 bg-slate-200 rounded-lg"></div>
+                <div class="h-5 w-1/2 bg-slate-100 rounded-lg"></div>
+                <div class="h-10 w-full bg-slate-200 rounded-xl mt-4"></div>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3 animate-pulse hidden md:block">
+                <div class="flex justify-between">
+                    <div class="h-5 w-20 bg-slate-200 rounded-lg"></div>
+                    <div class="h-5 w-16 bg-slate-200 rounded-lg"></div>
+                </div>
+                <div class="h-6 w-3/4 bg-slate-200 rounded-lg"></div>
+                <div class="h-5 w-1/2 bg-slate-100 rounded-lg"></div>
+                <div class="h-10 w-full bg-slate-200 rounded-xl mt-4"></div>
+            </div>
+        </div>
+
+        <!-- Model Tests Cards Grid -->
+        <section id="testsGrid" class="mt-grid hidden" aria-label="Model Tests List"></section>
+
+        <!-- Empty Filter State -->
+        <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="text-base font-black text-slate-800">No Model Tests Found</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">No model tests match your selected filter or search term. Try resetting the filters to view all tests.</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition cursor-pointer">
+                Show All Tests
+            </button>
+        </div>
+
+        <!-- Static SEO & Crawler Summary Block -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-2">
+            <h2 class="text-base font-black text-slate-800 tracking-tight">
+                About TN Classroom Online Model Tests (TNTET &amp; NMMS)
+            </h2>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                <strong>TN Classroom (tnclassroom.com)</strong> conducts structured online MCQ model tests for <strong>TNTET (Paper 1 &amp; Paper 2)</strong> and <strong>NMMS (Mental Ability Test – MAT &amp; Scholastic Aptitude Test – SAT)</strong> candidates across Tamil Nadu based on Samacheer Kalvi textbooks.
+            </p>
+        </section>
+
+        <!-- SOCIAL MEDIA CHANNELS MATRIX MODULE (Same as Home Page) -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-2 px-1">
+                <span class="inline-block w-2 h-2 rounded-full bg-blue-600"></span>
+                <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase">Our Official Social Media Pages</span>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="https://t.me/tnclassroom" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-sky-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-500 flex items-center justify-center text-base group-hover:bg-sky-500 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-telegram"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Telegram Channel</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Instant Updates &amp; Notes</p>
+                    </div>
+                </a>
+
+                <a href="https://www.youtube.com/@tnclassroomchannel" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-red-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-base group-hover:bg-red-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-youtube"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Our YouTube Channel</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Free Video Lessons</p>
+                    </div>
+                </a>
+
+                <a href="https://www.facebook.com/share/1HJHjaMd55/" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-blue-600 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:bg-blue-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Facebook Page</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Educational Content Updates</p>
+                    </div>
+                </a>
+
+                <a href="https://www.instagram.com/tnclassroom/" target="_blank" class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm hover:shadow-md hover:border-pink-500 transition flex flex-col items-center text-center gap-2 group">
+                    <span class="w-10 h-10 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center text-base group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:to-purple-600 group-hover:text-white transition duration-200">
+                        <i class="fa-brands fa-instagram"></i>
+                    </span>
+                    <div>
+                        <h4 class="font-black text-slate-800 text-xs tracking-tight">Instagram Feed</h4>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Educational Content Updates</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- REGULATORY FOOTER NAVIGATION LINKS (Same as Home Page) -->
+        <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-4 border-t border-slate-200/60 text-xs font-bold text-slate-400" aria-label="Legal Directory">
+            <a href="/about-us.html" class="hover:text-indigo-600 transition">About Us</a>
+            <a href="/privacy-policy.html" class="hover:text-indigo-600 transition">Privacy Policy</a>
+            <a href="/disclaimer.html" class="hover:text-indigo-600 transition">Disclaimer</a>
+            <a href="/contact-us.html" class="hover:text-indigo-600 transition">Contact Us</a>
+        </nav>
+
+    </main>
+
+    <!-- Floating Trigger Button for Feedback Modal Popup -->
+    <button onclick="toggleFeedbackModal(true)" class="fixed bottom-6 right-6 z-40 bg-[#10b981] hover:bg-[#059669] text-white px-5 py-3 rounded-full font-black text-xs uppercase tracking-wider shadow-2xl transition flex items-center gap-2 border-2 border-white">
+        <i class="fa-solid fa-comment-dots text-sm"></i> FeedBack
+    </button>
+
+    <!-- Feedback Form Overlay Modal Structure -->
+    <div id="feedback-modal" class="fixed inset-0 bg-slate-950/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 invisible opacity-0 transition-all duration-300" onclick="toggleFeedbackModal(false)">
+        <div class="w-full max-w-md bg-white rounded-[2rem] p-6 shadow-2xl relative border border-slate-100 transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-[#10b981]"></span>
+                    <h3 class="text-sm font-black tracking-widest text-slate-800 uppercase">Share Your Suggestions</h3>
+                </div>
+                <button onclick="toggleFeedbackModal(false)" class="w-7 h-7 rounded-full bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-400 transition">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <form id="native-feedback-form" onsubmit="submitFeedbackToFirebase(event)" class="space-y-4">
+                <div class="space-y-3">
+                    <div>
+                        <input type="text" id="fb-name" required placeholder="Full Name" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <input type="tel" id="fb-mobile" pattern="[0-9]{10}" placeholder="Mobile Number (Optional)" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <input type="email" id="fb-email" placeholder="Email Address (Optional)" class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 focus:border-[#10b981] transition">
+                    </div>
+                    <div>
+                        <textarea id="fb-text" required placeholder="Write your feedback or suggestions here..." class="w-full p-3.5 bg-slate-50 border border-slate-100 rounded-xl outline-none font-bold text-xs text-slate-700 placeholder-slate-400 h-28 resize-none focus:border-[#10b981] transition"></textarea>
+                    </div>
+                </div>
+                <button type="submit" id="fb-submit-btn" class="w-full bg-[#10b981] hover:bg-[#059669] text-white py-3.5 rounded-xl font-black text-xs uppercase tracking-wider shadow transition">
+                    Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-800 py-6 text-center text-xs mt-auto">
+        <p>&copy; 2026 tnclassroom.com | A Professional Learning Platform for Students &amp; Teachers</p>
+    </footer>
+
+    <!-- FIREBASE CORE MODULE INITIALIZER -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyBW92t7GWAf6vIHdJ83n7Nz7Io3y2GArVw",
+            authDomain: "tnclassroom-mcq-new.firebaseapp.com",
+            projectId: "tnclassroom-mcq-new",
+            storageBucket: "tnclassroom-mcq-new.firebasestorage.app",
+            messagingSenderId: "808928665241",
+            appId: "1:808928665241:web:5a8a9e3f4ee5b885c9a208",
+            measurementId: "G-L059C061EY"
+        };
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.dbRef = db;
+        window.setDocDoc = doc;
+        window.writeDoc = setDoc;
+    </script>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // 1. TNTET Data Sheet (SNo | Paper | Test Number | Test Name | Subject | MCQ Link)
+        const TNTET_SHEET_ID = "1Ixx7aWdSbzoNQ9GrW6TWbJSZaMUaQ29DFI1pK3yCk3Y";
+        const TNTET_PUBLISHED_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSf_ItcPo8jS_gu0l-EOLzxGCO1bvyZNfRTriJxXjbKl9iC6jWuUVC5jEoX-M4A4AzGN9LLCG39Py90/pub?gid=0&single=true&output=csv";
+
+        // 2. NMMS Data Sheet (SNo | Test Category | Test Code | MCQ Link)
+        const NMMS_SHEET_ID = "13oY9yB7Y673PuzXaBiNghC22wrS-7guWRJ3hUTOb0Gk";
+        const NMMS_PUBLISHED_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_jT8Os2ZMOJLy2dMBIN9KLvTG0K4Jz7gCzN7tUKuF-he5yn-TIZUxP0J4zDbPSbwLyBDooJVORUNd/pub?gid=0&single=true&output=csv";
+
+        let activeExamTab = "TNTET";
+        let tntetTestsData = [];
+        let nmmsTestsData = [];
+        let tntetLoaded = false;
+        let nmmsLoaded = false;
+
+        let selectedTntetPaper = "ALL";
+        let selectedNmmsCategory = "ALL";
+
+        function getCellStr(c, col) {
+            if (!c || !c[col]) return "";
+            if (c[col].f !== undefined && c[col].f !== null && String(c[col].f).trim() !== "") {
+                return String(c[col].f).trim();
+            }
+            if (c[col].v !== undefined && c[col].v !== null) {
+                return String(c[col].v).trim();
+            }
+            return "";
+        }
+
+        function checkAllSheetsSynced() {
+            const badge = document.getElementById("liveSyncBadge");
+            if (!badge) return;
+            if (tntetLoaded && nmmsLoaded) {
+                const total = tntetTestsData.length + nmmsTestsData.length;
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold tracking-wider uppercase";
+                badge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${total} Tests Live`;
+            }
+        }
+
+        function showError(msg) {
+            const banner = document.getElementById("sheetErrorBanner");
+            const text = document.getElementById("sheetErrorText");
+            if (banner && text) {
+                text.innerText = msg;
+                banner.classList.remove("hidden");
+            }
+        }
+
+        function parseCsvLine(line) {
+            const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(",");
+            return cols.map(v => v.replace(/^"|"$/g, "").trim());
+        }
+
+        // TNTET Sheet Loader
+        window.handleTntetSheetResponse = function(response) {
+            if (!response || response.status === "error" || !response.table || !response.table.rows) {
+                fetchTntetCsvFallback();
+                return;
+            }
+
+            tntetTestsData = response.table.rows
+                .map((row, idx) => {
+                    const c = row.c || [];
+                    return {
+                        sno: getCellStr(c, 0) || String(idx + 1),
+                        paper: getCellStr(c, 1),
+                        testNumber: getCellStr(c, 2),
+                        testName: getCellStr(c, 3),
+                        subject: getCellStr(c, 4),
+                        mcqLink: getCellStr(c, 5)
+                    };
+                })
+                .filter(item => {
+                    const isHeader = item.sno.toLowerCase() === "sno" ||
+                                     item.testName.toLowerCase() === "test name" ||
+                                     item.testNumber.toLowerCase() === "test number";
+                    return !isHeader && (item.testName !== "" || item.testNumber !== "");
+                });
+
+            tntetLoaded = true;
+            document.getElementById("tntetTabCount").innerText = tntetTestsData.length;
+            checkAllSheetsSynced();
+
+            if (activeExamTab === "TNTET") {
+                document.getElementById("loadingSkeleton").classList.add("hidden");
+                populateTntetSubjects();
+                renderActiveTabTests();
+            }
+        };
+
+        async function fetchTntetCsvFallback() {
+            try {
+                const res = await fetch(`${TNTET_PUBLISHED_CSV}&_t=${Date.now()}`);
+                if (!res.ok) throw new Error("TNTET CSV failed");
+                const csvText = await res.text();
+                const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
+
+                tntetTestsData = lines.slice(1).map((line, idx) => {
+                    const clean = parseCsvLine(line);
+                    return {
+                        sno: clean[0] || String(idx + 1),
+                        paper: clean[1] || "",
+                        testNumber: clean[2] || "",
+                        testName: clean[3] || "",
+                        subject: clean[4] || "",
+                        mcqLink: clean[5] || ""
+                    };
+                }).filter(item => item.testName !== "" || item.testNumber !== "");
+
+                tntetLoaded = true;
+                document.getElementById("tntetTabCount").innerText = tntetTestsData.length;
+                checkAllSheetsSynced();
+
+                if (activeExamTab === "TNTET") {
+                    document.getElementById("loadingSkeleton").classList.add("hidden");
+                    populateTntetSubjects();
+                    renderActiveTabTests();
+                }
+            } catch (e) {
+                console.error("TNTET sheet load error:", e);
+                if (activeExamTab === "TNTET") {
+                    document.getElementById("loadingSkeleton").classList.add("hidden");
+                    showError("Could not load TNTET Model Tests sheet. Check sharing permissions.");
+                }
+            }
+        }
+
+        // NMMS Sheet Loader
+        window.handleNmmsSheetResponse = function(response) {
+            if (!response || response.status === "error" || !response.table || !response.table.rows) {
+                fetchNmmsCsvFallback();
+                return;
+            }
+
+            nmmsTestsData = response.table.rows
+                .map((row, idx) => {
+                    const c = row.c || [];
+                    return {
+                        sno: getCellStr(c, 0) || String(idx + 1),
+                        category: getCellStr(c, 1),
+                        testCode: getCellStr(c, 2),
+                        mcqLink: getCellStr(c, 3)
+                    };
+                })
+                .filter(item => {
+                    const isHeader = item.sno.toLowerCase() === "sno" ||
+                                     item.category.toLowerCase() === "test category" ||
+                                     item.testCode.toLowerCase() === "test code";
+                    return !isHeader && (item.category !== "" || item.testCode !== "");
+                });
+
+            nmmsLoaded = true;
+            document.getElementById("nmmsTabCount").innerText = nmmsTestsData.length;
+            checkAllSheetsSynced();
+
+            if (activeExamTab === "NMMS") {
+                document.getElementById("loadingSkeleton").classList.add("hidden");
+                renderActiveTabTests();
+            }
+        };
+
+        async function fetchNmmsCsvFallback() {
+            try {
+                const res = await fetch(`${NMMS_PUBLISHED_CSV}&_t=${Date.now()}`);
+                if (!res.ok) throw new Error("NMMS CSV failed");
+                const csvText = await res.text();
+                const lines = csvText.split(/\r?\n/).filter(l => l.trim() !== "");
+
+                nmmsTestsData = lines.slice(1).map((line, idx) => {
+                    const clean = parseCsvLine(line);
+                    return {
+                        sno: clean[0] || String(idx + 1),
+                        category: clean[1] || "",
+                        testCode: clean[2] || "",
+                        mcqLink: clean[3] || ""
+                    };
+                }).filter(item => item.category !== "" || item.testCode !== "");
+
+                nmmsLoaded = true;
+                document.getElementById("nmmsTabCount").innerText = nmmsTestsData.length;
+                checkAllSheetsSynced();
+
+                if (activeExamTab === "NMMS") {
+                    document.getElementById("loadingSkeleton").classList.add("hidden");
+                    renderActiveTabTests();
+                }
+            } catch (e) {
+                console.error("NMMS sheet load error:", e);
+                if (activeExamTab === "NMMS") {
+                    document.getElementById("loadingSkeleton").classList.add("hidden");
+                    showError("Could not load NMMS Model Tests sheet. Check sharing permissions.");
+                }
+            }
+        }
+
+        function loadAllSheets() {
+            const tntetScript = document.createElement("script");
+            tntetScript.src = `https://docs.google.com/spreadsheets/d/${TNTET_SHEET_ID}/gviz/tq?gid=0&tqx=responseHandler:handleTntetSheetResponse&_t=${Date.now()}`;
+            tntetScript.onerror = fetchTntetCsvFallback;
+            document.body.appendChild(tntetScript);
+
+            const nmmsScript = document.createElement("script");
+            nmmsScript.src = `https://docs.google.com/spreadsheets/d/${NMMS_SHEET_ID}/gviz/tq?gid=0&tqx=responseHandler:handleNmmsSheetResponse&_t=${Date.now()}`;
+            nmmsScript.onerror = fetchNmmsCsvFallback;
+            document.body.appendChild(nmmsScript);
+        }
+
+        // Tab Switching & Sub-Filters
+        function switchExamTab(exam) {
+            activeExamTab = exam;
+            document.getElementById("searchInput").value = "";
+            document.getElementById("sheetErrorBanner").classList.add("hidden");
+
+            const tntetBtn = document.getElementById("tabBtn-TNTET");
+            const nmmsBtn = document.getElementById("tabBtn-NMMS");
+            const searchWrapper = document.getElementById("searchColWrapper");
+            const subjectWrapper = document.getElementById("subjectColWrapper");
+            const searchInput = document.getElementById("searchInput");
+
+            if (exam === "TNTET") {
+                tntetBtn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-[#1e3a8a] text-white shadow-md transition cursor-pointer";
+                nmmsBtn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
+
+                subjectWrapper.classList.remove("hidden");
+                searchWrapper.className = "sm:col-span-6 relative";
+                searchInput.placeholder = "Search by Test No (e.g. 201), Class, or Subject...";
+
+                renderTntetSubPills();
+                populateTntetSubjects();
+
+                if (!tntetLoaded) {
+                    document.getElementById("loadingSkeleton").classList.remove("hidden");
+                    document.getElementById("testsGrid").classList.add("hidden");
+                    return;
+                }
+            } else {
+                nmmsBtn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-emerald-700 text-white shadow-md transition cursor-pointer";
+                tntetBtn.className = "flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
+
+                subjectWrapper.classList.add("hidden");
+                searchWrapper.className = "sm:col-span-10 relative";
+                searchInput.placeholder = "Search NMMS by Category (SAT1, MAT1) or Test Code (101, 102)...";
+
+                renderNmmsSubPills();
+
+                if (!nmmsLoaded) {
+                    document.getElementById("loadingSkeleton").classList.remove("hidden");
+                    document.getElementById("testsGrid").classList.add("hidden");
+                    return;
+                }
+            }
+
+            document.getElementById("loadingSkeleton").classList.add("hidden");
+            renderActiveTabTests();
+        }
+
+        function renderTntetSubPills() {
+            const container = document.getElementById("subFilterPillGroup");
+            const options = [
+                { val: "ALL", label: "All Papers" },
+                { val: "1", label: "Paper 1" },
+                { val: "2", label: "Paper 2" }
+            ];
+            container.innerHTML = options.map(opt => {
+                const active = selectedTntetPaper === opt.val;
+                const cls = active
+                    ? "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-[#1e3a8a] text-white shadow-xs transition cursor-pointer"
+                    : "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
+                return `<button type="button" onclick="setTntetPaperFilter('${opt.val}')" class="${cls}">${opt.label}</button>`;
+            }).join("");
+        }
+
+        function renderNmmsSubPills() {
+            const container = document.getElementById("subFilterPillGroup");
+            const options = [
+                { val: "ALL", label: "All Full Tests" },
+                { val: "MAT", label: "MAT (Mental Ability)" },
+                { val: "SAT", label: "SAT (Scholastic)" }
+            ];
+            container.innerHTML = options.map(opt => {
+                const active = selectedNmmsCategory === opt.val;
+                const cls = active
+                    ? "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-emerald-700 text-white shadow-xs transition cursor-pointer"
+                    : "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
+                return `<button type="button" onclick="setNmmsCategoryFilter('${opt.val}')" class="${cls}">${opt.label}</button>`;
+            }).join("");
+        }
+
+        function setTntetPaperFilter(val) {
+            selectedTntetPaper = val;
+            renderTntetSubPills();
+            renderActiveTabTests();
+        }
+
+        function setNmmsCategoryFilter(val) {
+            selectedNmmsCategory = val;
+            renderNmmsSubPills();
+            renderActiveTabTests();
+        }
+
+        function populateTntetSubjects() {
+            const select = document.getElementById("subjectFilter");
+            const prev = select.value;
+            const subjects = [...new Set(tntetTestsData.map(i => i.subject.trim()).filter(Boolean))].sort();
+
+            select.innerHTML = `<option value="ALL">All Subjects (${subjects.length})</option>` +
+                subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+
+            if (subjects.includes(prev)) select.value = prev;
+        }
+
+        function normalizePaperLabel(rawPaper) {
+            const val = String(rawPaper || "").trim();
+            if (!val) return "Paper 2";
+            return /^paper/i.test(val) ? val : `Paper ${val}`;
+        }
+
+        function normalizePaperNumber(rawPaper) {
+            const match = String(rawPaper || "").match(/\d+/);
+            return match ? match[0] : String(rawPaper || "").trim();
+        }
+
+        function getTntetSubjectStyle(subject) {
+            const s = (subject || "").toUpperCase();
+            if (s.includes("MATH") || s.includes("SCI")) {
+                return { badge: "bg-cyan-50 text-cyan-800 border-cyan-200", icon: "fa-atom", border: "border-t-cyan-600" };
+            }
+            if (s.includes("SOCIAL")) {
+                return { badge: "bg-amber-50 text-amber-800 border-amber-200", icon: "fa-landmark", border: "border-t-amber-500" };
+            }
+            if (s.includes("TAMIL")) {
+                return { badge: "bg-orange-50 text-orange-800 border-orange-200", icon: "fa-language", border: "border-t-orange-500" };
+            }
+            if (s.includes("ENG")) {
+                return { badge: "bg-indigo-50 text-indigo-800 border-indigo-200", icon: "fa-spell-check", border: "border-t-indigo-600" };
+            }
+            if (s.includes("PSY")) {
+                return { badge: "bg-purple-50 text-purple-800 border-purple-200", icon: "fa-brain", border: "border-t-purple-600" };
+            }
+            return { badge: "bg-blue-50 text-blue-800 border-blue-200", icon: "fa-book-open", border: "border-t-blue-600" };
+        }
+
+        function getNmmsCategoryMeta(category) {
+            const c = (category || "").toUpperCase();
+            if (c.startsWith("MAT")) {
+                return {
+                    fullTitle: `NMMS Mental Ability Test (${category})`,
+                    subtitle: "90 Questions • Reasoning & Mental Ability",
+                    badge: "bg-purple-50 text-purple-800 border-purple-200",
+                    icon: "fa-brain",
+                    border: "border-t-purple-600"
+                };
+            }
+            return {
+                fullTitle: `NMMS Scholastic Aptitude Test (${category})`,
+                subtitle: "90 Questions • Maths, Science & Social",
+                badge: "bg-emerald-50 text-emerald-800 border-emerald-200",
+                icon: "fa-graduation-cap",
+                border: "border-t-emerald-600"
+            };
+        }
+
+        function renderActiveTabTests() {
+            const search = document.getElementById("searchInput").value.trim().toLowerCase();
+            const grid = document.getElementById("testsGrid");
+            const empty = document.getElementById("emptyState");
+            const countEl = document.getElementById("testsCount");
+
+            grid.innerHTML = "";
+
+            if (activeExamTab === "TNTET") {
+                const subject = document.getElementById("subjectFilter").value;
+                const filtered = tntetTestsData.filter(item => {
+                    const paperNum = normalizePaperNumber(item.paper);
+                    const matchesPaper = selectedTntetPaper === "ALL" || paperNum === selectedTntetPaper;
+                    const matchesSubject = subject === "ALL" || item.subject.trim() === subject;
+                    const matchesSearch =
+                        item.testName.toLowerCase().includes(search) ||
+                        item.testNumber.toLowerCase().includes(search) ||
+                        item.subject.toLowerCase().includes(search) ||
+                        normalizePaperLabel(item.paper).toLowerCase().includes(search);
+                    return matchesPaper && matchesSubject && matchesSearch;
+                });
+
+                countEl.innerText = filtered.length;
+                if (filtered.length === 0) {
+                    grid.classList.add("hidden");
+                    empty.classList.remove("hidden");
+                    return;
+                }
+
+                empty.classList.add("hidden");
+                grid.classList.remove("hidden");
+
+                filtered.forEach(item => {
+                    const style = getTntetSubjectStyle(item.subject);
+                    const paperLabel = normalizePaperLabel(item.paper);
+                    const hasLink = item.mcqLink && /^https?:\/\//i.test(item.mcqLink.trim());
+
+                    grid.insertAdjacentHTML("beforeend", `
+                        <article class="mt-card border-t-4 ${style.border} shadow-sm">
+                            <div class="p-5 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-black uppercase tracking-wider">
+                                        TNTET • ${paperLabel}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-mono font-black">
+                                        Test #${item.testNumber || item.sno}
+                                    </span>
+                                </div>
+
+                                <h3 class="tamil-fix text-base font-black text-slate-900 leading-snug">
+                                    ${item.testName}
+                                </h3>
+
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold ${style.badge}">
+                                        <i class="fa-solid ${style.icon}"></i> ${item.subject || "General"}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="px-5 pb-5 pt-2">
+                                ${hasLink ? `
+                                    <a href="${item.mcqLink.trim()}" target="_blank" rel="noopener noreferrer" class="mt-btn-primary shadow-sm">
+                                        <i class="fa-solid fa-play text-cyan-300"></i> Start Model Test
+                                    </a>
+                                ` : `
+                                    <button type="button" disabled class="mt-btn-disabled">
+                                        <i class="fa-regular fa-clock"></i> Link Coming Soon
+                                    </button>
+                                `}
+                            </div>
+                        </article>
+                    `);
+                });
+
+            } else {
+                const filtered = nmmsTestsData.filter(item => {
+                    const catUpper = item.category.toUpperCase();
+                    const matchesCat =
+                        selectedNmmsCategory === "ALL" ||
+                        catUpper.startsWith(selectedNmmsCategory);
+                    const matchesSearch =
+                        item.category.toLowerCase().includes(search) ||
+                        item.testCode.toLowerCase().includes(search) ||
+                        `test ${item.sno}`.includes(search);
+                    return matchesCat && matchesSearch;
+                });
+
+                countEl.innerText = filtered.length;
+                if (filtered.length === 0) {
+                    grid.classList.add("hidden");
+                    empty.classList.remove("hidden");
+                    return;
+                }
+
+                empty.classList.add("hidden");
+                grid.classList.remove("hidden");
+
+                filtered.forEach(item => {
+                    const meta = getNmmsCategoryMeta(item.category);
+                    const hasLink = item.mcqLink && /^https?:\/\//i.test(item.mcqLink.trim());
+
+                    grid.insertAdjacentHTML("beforeend", `
+                        <article class="mt-card border-t-4 ${meta.border} shadow-sm">
+                            <div class="p-5 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-200 text-[11px] font-black uppercase tracking-wider">
+                                        NMMS • ${item.category}
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 text-xs font-mono font-black">
+                                        Code #${item.testCode || item.sno}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-base font-black text-slate-900 leading-snug">
+                                        ${meta.fullTitle}
+                                    </h3>
+                                    <p class="text-[11px] font-semibold text-slate-500 mt-1">
+                                        ${meta.subtitle}
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold ${meta.badge}">
+                                        <i class="fa-solid ${meta.icon}"></i> Full Model Test #${item.sno}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="px-5 pb-5 pt-2">
+                                ${hasLink ? `
+                                    <a href="${item.mcqLink.trim()}" target="_blank" rel="noopener noreferrer" class="mt-btn-emerald shadow-sm">
+                                        <i class="fa-solid fa-play text-emerald-200"></i> Start NMMS Test
+                                    </a>
+                                ` : `
+                                    <button type="button" disabled class="mt-btn-disabled">
+                                        <i class="fa-regular fa-clock"></i> Link Coming Soon
+                                    </button>
+                                `}
+                            </div>
+                        </article>
+                    `);
+                });
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById("searchInput").value = "";
+            if (activeExamTab === "TNTET") {
+                selectedTntetPaper = "ALL";
+                document.getElementById("subjectFilter").value = "ALL";
+                renderTntetSubPills();
+            } else {
+                selectedNmmsCategory = "ALL";
+                renderNmmsSubPills();
+            }
+            renderActiveTabTests();
+        }
+
+        // Feedback Modal & Firebase Submission (Identical to index.html)
+        function toggleFeedbackModal(show) {
+            const modal = document.getElementById('feedback-modal');
+            const dialog = modal.querySelector('div');
+            if (show) {
+                modal.classList.remove('invisible');
+                modal.classList.add('opacity-100');
+                dialog.classList.remove('scale-95');
+                dialog.classList.add('scale-100');
+            } else {
+                modal.classList.remove('opacity-100');
+                modal.classList.add('invisible');
+                dialog.classList.remove('scale-100');
+                dialog.classList.add('scale-95');
+            }
+        }
+
+        async function submitFeedbackToFirebase(event) {
+            event.preventDefault();
+            const btn = document.getElementById('fb-submit-btn');
+            btn.disabled = true;
+            btn.innerText = "SENDING...";
+
+            const name = document.getElementById('fb-name').value.trim();
+            const mobile = document.getElementById('fb-mobile').value.trim();
+            const email = document.getElementById('fb-email').value.trim();
+            const feedback = document.getElementById('fb-text').value.trim();
+
+            const generatedTimestamp = new Date().getTime();
+            const customFeedbackId = `feedback-${generatedTimestamp}`;
+
+            try {
+                if (!window.dbRef || !window.writeDoc) {
+                    throw new Error("SDK references not initialized.");
+                }
+
+                await window.writeDoc(window.setDocDoc(window.dbRef, "feedback", customFeedbackId), {
+                    feedbackId: customFeedbackId,
+                    name: name,
+                    mobileNumber: mobile || "Not Provided",
+                    emailAddress: email || "Not Provided",
+                    messageContent: feedback,
+                    submittedAt: new Date()
+                });
+
+                alert("Thank you! Your feedback has been logged securely.");
+                document.getElementById('native-feedback-form').reset();
+                toggleFeedbackModal(false);
+            } catch (error) {
+                console.error("Firebase write error: ", error);
+                alert("Database logging failed. Verify your active connection properties.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "SUBMIT FEEDBACK";
+            }
+        }
+
+        // Shared Navbar Loader (Matches index.html + executes any inline navbar scripts)
+        async function loadSharedSiteNavbar() {
+            try {
+                let res = await fetch(`../navbar.html?v=${new Date().getTime()}`);
+                if (!res.ok) {
+                    res = await fetch(`/navbar.html?v=${new Date().getTime()}`);
+                }
+                if (res.ok) {
+                    const html = await res.text();
+                    const placeholder = document.getElementById('navbar-placeholder');
+                    placeholder.innerHTML = html;
+
+                    // Re-run any <script> tags inside navbar.html
+                    placeholder.querySelectorAll('script').forEach(oldScript => {
+                        const newScript = document.createElement('script');
+                        if (oldScript.src) {
+                            newScript.src = oldScript.src;
+                        } else {
+                            newScript.textContent = oldScript.textContent;
+                        }
+                        document.body.appendChild(newScript);
+                    });
+
+                    initializeGlobalNavigationHooks();
+                }
+            } catch (e) {
+                console.error("Navbar load error:", e);
+            }
+        }
+
+        function initializeGlobalNavigationHooks() {
+            document.removeEventListener('click', closeAllDropdowns);
+            document.addEventListener('click', closeAllDropdowns);
+        }
+
+        window.toggleNavigationMenu = (event, id) => {
+            event.stopPropagation();
+            const menu = document.getElementById(id);
+            if (!menu) return;
+            if (id.includes('mobile-')) {
+                const isHidden = menu.classList.contains('hidden');
+                document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+                if (isHidden) menu.classList.remove('hidden');
+            } else {
+                const isOpen = menu.classList.contains('dropdown-active');
+                document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+                if (!isOpen) menu.classList.add('dropdown-active');
+            }
+        };
+
+        window.toggleMobileMenu = (open) => {
+            const d = document.getElementById('mobile-drawer');
+            const c = document.getElementById('drawer-content');
+            if (!d || !c) return;
+            if (open) { d.classList.remove('invisible'); setTimeout(() => c.classList.remove('translate-x-full'), 10); }
+            else { c.classList.add('translate-x-full'); setTimeout(() => d.classList.add('invisible'), 300); }
+        };
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.dropdown-menu').forEach(m => m.classList.remove('dropdown-active'));
+            document.querySelectorAll('[id*="mobile-menu-"]').forEach(m => m.classList.add('hidden'));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSharedSiteNavbar();
+
+            const params = new URLSearchParams(window.location.search);
+            const initialExam = (params.get("exam") || window.location.hash.replace("#", "")).toUpperCase();
+            if (initialExam === "NMMS") {
+                switchExamTab("NMMS");
+            } else {
+                switchExamTab("TNTET");
+            }
+
+            loadAllSheets();
+        });
+    </script>
+</body>
+</html>
