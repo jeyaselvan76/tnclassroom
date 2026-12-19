@@ -15,6 +15,8 @@
       --bg-hover: #3f3f46;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
       --text-main: #f4f4f5;
       --text-muted: #a1a1aa;
       --border: #3f3f46;
@@ -167,6 +169,54 @@
       background: var(--accent-hover);
     }
 
+    button.record-btn {
+      background: var(--danger);
+      color: white;
+      font-weight: 500;
+    }
+
+    button.record-btn:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    button.stop-btn {
+      background: #3f3f46;
+      color: white;
+      font-weight: 500;
+    }
+
+    button.stop-btn:hover:not(:disabled) {
+      background: #52525b;
+    }
+
+    #rec-timer {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #f87171;
+      font-weight: 600;
+      min-width: 66px;
+      display: none;
+      align-items: center;
+      gap: 5px;
+    }
+
+    #rec-timer.active {
+      display: inline-flex;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
     .color-swatch {
       width: 22px;
       height: 22px;
@@ -303,7 +353,7 @@
       <input type="range" id="stroke-size" min="1" max="30" value="3" />
     </div>
 
-    <!-- Navigation & Actions -->
+    <!-- Navigation, Recorder & Actions -->
     <div class="tool-group">
       <!-- PDF Controls -->
       <div id="pdf-controls" class="tool-group" style="display: none;">
@@ -331,6 +381,20 @@
       <button onclick="clearCurrentBoard()" title="Clear Annotations">
         <i data-lucide="trash-2" width="16"></i> Clear
       </button>
+
+      <div class="divider"></div>
+
+      <!-- Screen Recorder Controls -->
+      <button id="start-rec-btn" class="record-btn" onclick="startRecording()" title="Start Screen & Mic Recording">
+        <i data-lucide="circle-dot" width="16"></i> Record
+      </button>
+      <button id="stop-rec-btn" class="stop-btn" onclick="stopRecording()" disabled title="Stop Recording & Download">
+        <i data-lucide="square" width="16"></i> Stop
+      </button>
+      <span id="rec-timer" title="Recording Elapsed Time">
+        <span class="rec-dot"></span>
+        <span id="rec-timer-text">00:00</span>
+      </span>
 
       <div class="divider"></div>
 
@@ -377,6 +441,13 @@
     let isDrawing = false;
     let currentStroke = null;
 
+    // Screen Recorder State
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let activeCaptureStream = null;
+    let recTimerInterval = null;
+    let recSeconds = 0;
+
     const pdfCanvas = document.getElementById('pdf-canvas');
     const pdfCtx = pdfCanvas.getContext('2d');
     const drawCanvas = document.getElementById('draw-canvas');
@@ -385,6 +456,134 @@
     const emptyState = document.getElementById('empty-state');
 
     lucide.createIcons();
+
+    // Screen Recorder Functions
+    function getSupportedMimeType() {
+      const candidates = [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm',
+        'video/mp4'
+      ];
+      return candidates.find(type => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type)) || '';
+    }
+
+    function updateRecTimer() {
+      recSeconds += 1;
+      const mins = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+      const secs = String(recSeconds % 60).padStart(2, '0');
+      document.getElementById('rec-timer-text').textContent = `${mins}:${secs}`;
+    }
+
+    function cleanupRecordingTracks() {
+      if (activeCaptureStream) {
+        activeCaptureStream.getTracks().forEach(track => track.stop());
+        activeCaptureStream = null;
+      }
+      if (recTimerInterval) {
+        clearInterval(recTimerInterval);
+        recTimerInterval = null;
+      }
+      recSeconds = 0;
+      document.getElementById('rec-timer-text').textContent = '00:00';
+      document.getElementById('rec-timer').classList.remove('active');
+      document.getElementById('start-rec-btn').disabled = false;
+      document.getElementById('stop-rec-btn').disabled = true;
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia || typeof MediaRecorder === 'undefined') {
+        alert('Screen recording is not supported in this browser.');
+        return;
+      }
+
+      let screenStream = null;
+      let micStream = null;
+
+      try {
+        screenStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: { ideal: 30, max: 60 } },
+          audio: true
+        });
+
+        // Microphone is optional so recording still starts if mic permission is denied
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true }
+          });
+        } catch (micErr) {
+          console.warn('Microphone not captured; recording screen/tab audio only:', micErr);
+        }
+
+        const tracks = [
+          ...screenStream.getVideoTracks(),
+          ...screenStream.getAudioTracks(),
+          ...(micStream ? micStream.getAudioTracks() : [])
+        ];
+        activeCaptureStream = new MediaStream(tracks);
+
+        const mimeType = getSupportedMimeType();
+        recordedChunks = [];
+        mediaRecorder = mimeType
+          ? new MediaRecorder(activeCaptureStream, { mimeType })
+          : new MediaRecorder(activeCaptureStream);
+
+        mediaRecorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) {
+            recordedChunks.push(event.data);
+          }
+        };
+
+        mediaRecorder.onstop = () => {
+          const finalMime = mediaRecorder.mimeType || mimeType || 'video/webm';
+          const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+          const blob = new Blob(recordedChunks, { type: finalMime });
+          const url = URL.createObjectURL(blob);
+          const stamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `whiteboard-recording-${stamp}.${ext}`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          cleanupRecordingTracks();
+          mediaRecorder = null;
+        };
+
+        screenStream.getVideoTracks()[0].addEventListener('ended', () => {
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+          } else {
+            cleanupRecordingTracks();
+          }
+        });
+
+        mediaRecorder.start(1000);
+        document.getElementById('start-rec-btn').disabled = true;
+        document.getElementById('stop-rec-btn').disabled = false;
+        document.getElementById('rec-timer').classList.add('active');
+        recTimerInterval = setInterval(updateRecTimer, 1000);
+      } catch (err) {
+        if (screenStream) screenStream.getTracks().forEach(t => t.stop());
+        if (micStream) micStream.getTracks().forEach(t => t.stop());
+        cleanupRecordingTracks();
+        if (err.name !== 'NotAllowedError') {
+          console.error('Failed to start recording:', err);
+          alert(`Could not start recording: ${err.message}`);
+        }
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      } else {
+        cleanupRecordingTracks();
+      }
+    }
 
     // Fullscreen Toggle Logic
     function toggleFullscreen() {
