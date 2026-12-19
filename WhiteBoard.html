@@ -17,6 +17,8 @@
       --accent-hover: #2563eb;
       --danger: #dc2626;
       --danger-hover: #b91c1c;
+      --warning: #d97706;
+      --warning-hover: #b45309;
       --text-main: #f4f4f5;
       --text-muted: #a1a1aa;
       --border: #3f3f46;
@@ -179,6 +181,25 @@
       background: var(--danger-hover);
     }
 
+    button.pause-btn {
+      background: #3f3f46;
+      color: white;
+      font-weight: 500;
+    }
+
+    button.pause-btn:hover:not(:disabled) {
+      background: #52525b;
+    }
+
+    button.pause-btn.paused {
+      background: var(--warning);
+      color: white;
+    }
+
+    button.pause-btn.paused:hover:not(:disabled) {
+      background: var(--warning-hover);
+    }
+
     button.stop-btn {
       background: #3f3f46;
       color: white;
@@ -204,12 +225,21 @@
       display: inline-flex;
     }
 
+    #rec-timer.paused {
+      color: #fbbf24;
+    }
+
     .rec-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: #ef4444;
       animation: pulse 1.2s infinite;
+    }
+
+    #rec-timer.paused .rec-dot {
+      background: #f59e0b;
+      animation: none;
     }
 
     @keyframes pulse {
@@ -388,6 +418,9 @@
       <button id="start-rec-btn" class="record-btn" onclick="startRecording()" title="Start Composite Canvas & Mic Recording">
         <i data-lucide="circle-dot" width="16"></i> Record
       </button>
+      <button id="pause-rec-btn" class="pause-btn" onclick="togglePauseRecording()" disabled title="Pause / Resume Recording">
+        <i data-lucide="pause" width="16"></i> Pause
+      </button>
       <button id="stop-rec-btn" class="stop-btn" onclick="stopRecording()" disabled title="Stop Recording & Download">
         <i data-lucide="square" width="16"></i> Stop
       </button>
@@ -500,6 +533,22 @@
       document.getElementById('rec-timer-text').textContent = `${mins}:${secs}`;
     }
 
+    function setPauseButtonState(isPaused) {
+      const pauseBtn = document.getElementById('pause-rec-btn');
+      const recTimer = document.getElementById('rec-timer');
+
+      if (isPaused) {
+        pauseBtn.innerHTML = '<i data-lucide="play" width="16"></i> Resume';
+        pauseBtn.classList.add('paused');
+        recTimer.classList.add('paused');
+      } else {
+        pauseBtn.innerHTML = '<i data-lucide="pause" width="16"></i> Pause';
+        pauseBtn.classList.remove('paused');
+        recTimer.classList.remove('paused');
+      }
+      lucide.createIcons();
+    }
+
     function cleanupRecordingTracks() {
       if (compositeRenderTimer) {
         clearInterval(compositeRenderTimer);
@@ -523,9 +572,11 @@
       }
       recSeconds = 0;
       document.getElementById('rec-timer-text').textContent = '00:00';
-      document.getElementById('rec-timer').classList.remove('active');
+      document.getElementById('rec-timer').classList.remove('active', 'paused');
       document.getElementById('start-rec-btn').disabled = false;
+      document.getElementById('pause-rec-btn').disabled = true;
       document.getElementById('stop-rec-btn').disabled = true;
+      setPauseButtonState(false);
     }
 
     async function startRecording() {
@@ -596,8 +647,10 @@
 
         mediaRecorder.start(1000);
         document.getElementById('start-rec-btn').disabled = true;
+        document.getElementById('pause-rec-btn').disabled = false;
         document.getElementById('stop-rec-btn').disabled = false;
         document.getElementById('rec-timer').classList.add('active');
+        setPauseButtonState(false);
         recTimerInterval = setInterval(updateRecTimer, 1000);
       } catch (err) {
         if (micStream) micStream.getTracks().forEach(t => t.stop());
@@ -606,6 +659,29 @@
           console.error('Failed to start recording:', err);
           alert(`Could not start recording: ${err.message}`);
         }
+      }
+    }
+
+    function togglePauseRecording() {
+      if (!mediaRecorder || mediaRecorder.state === 'inactive') return;
+
+      if (mediaRecorder.state === 'recording') {
+        mediaRecorder.pause();
+        if (compositeRenderTimer) {
+          clearInterval(compositeRenderTimer);
+          compositeRenderTimer = null;
+        }
+        if (recTimerInterval) {
+          clearInterval(recTimerInterval);
+          recTimerInterval = null;
+        }
+        setPauseButtonState(true);
+      } else if (mediaRecorder.state === 'paused') {
+        drawCompositeFrame();
+        compositeRenderTimer = setInterval(drawCompositeFrame, 1000 / 30);
+        mediaRecorder.resume();
+        recTimerInterval = setInterval(updateRecTimer, 1000);
+        setPauseButtonState(false);
       }
     }
 
