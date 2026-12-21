@@ -390,7 +390,7 @@
         const TNTET_SHEET_ID = "1Ixx7aWdSbzoNQ9GrW6TWbJSZaMUaQ29DFI1pK3yCk3Y";
         const TNTET_PUBLISHED_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSf_ItcPo8jS_gu0l-EOLzxGCO1bvyZNfRTriJxXjbKl9iC6jWuUVC5jEoX-M4A4AzGN9LLCG39Py90/pub?gid=0&single=true&output=csv";
 
-        // 2. NMMS Data Sheet (SNo | Test Category | Test Code | MCQ Link)
+        // 2. NMMS Data Sheet (SNo | Test | Test Category | Test Code | MCQ Link)
         const NMMS_SHEET_ID = "13oY9yB7Y673PuzXaBiNghC22wrS-7guWRJ3hUTOb0Gk";
         const NMMS_PUBLISHED_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ_jT8Os2ZMOJLy2dMBIN9KLvTG0K4Jz7gCzN7tUKuF-he5yn-TIZUxP0J4zDbPSbwLyBDooJVORUNd/pub?gid=0&single=true&output=csv";
 
@@ -401,7 +401,7 @@
         let nmmsLoaded = false;
 
         let selectedTntetPaper = "ALL";
-        let selectedNmmsCategory = "ALL";
+        let selectedNmmsTest = "ALL";
 
         function getCellStr(c, col) {
             if (!c || !c[col]) return "";
@@ -512,7 +512,7 @@
             }
         }
 
-        // NMMS Sheet Loader
+        // NMMS Sheet Loader (SNo | Test | Test Category | Test Code | MCQ Link)
         window.handleNmmsSheetResponse = function(response) {
             if (!response || response.status === "error" || !response.table || !response.table.rows) {
                 fetchNmmsCsvFallback();
@@ -524,16 +524,18 @@
                     const c = row.c || [];
                     return {
                         sno: getCellStr(c, 0) || String(idx + 1),
-                        category: getCellStr(c, 1),
-                        testCode: getCellStr(c, 2),
-                        mcqLink: getCellStr(c, 3)
+                        testName: getCellStr(c, 1),
+                        category: getCellStr(c, 2),
+                        testCode: getCellStr(c, 3),
+                        mcqLink: getCellStr(c, 4)
                     };
                 })
                 .filter(item => {
                     const isHeader = item.sno.toLowerCase() === "sno" ||
+                                     item.testName.toLowerCase() === "test" ||
                                      item.category.toLowerCase() === "test category" ||
                                      item.testCode.toLowerCase() === "test code";
-                    return !isHeader && (item.category !== "" || item.testCode !== "");
+                    return !isHeader && (item.testName !== "" || item.category !== "" || item.testCode !== "");
                 });
 
             nmmsLoaded = true;
@@ -542,6 +544,7 @@
 
             if (activeExamTab === "NMMS") {
                 document.getElementById("loadingSkeleton").classList.add("hidden");
+                renderNmmsSubPills();
                 renderActiveTabTests();
             }
         };
@@ -557,11 +560,12 @@
                     const clean = parseCsvLine(line);
                     return {
                         sno: clean[0] || String(idx + 1),
-                        category: clean[1] || "",
-                        testCode: clean[2] || "",
-                        mcqLink: clean[3] || ""
+                        testName: clean[1] || "",
+                        category: clean[2] || "",
+                        testCode: clean[3] || "",
+                        mcqLink: clean[4] || ""
                     };
-                }).filter(item => item.category !== "" || item.testCode !== "");
+                }).filter(item => item.testName !== "" || item.category !== "" || item.testCode !== "");
 
                 nmmsLoaded = true;
                 document.getElementById("nmmsTabCount").innerText = nmmsTestsData.length;
@@ -569,6 +573,7 @@
 
                 if (activeExamTab === "NMMS") {
                     document.getElementById("loadingSkeleton").classList.add("hidden");
+                    renderNmmsSubPills();
                     renderActiveTabTests();
                 }
             } catch (e) {
@@ -626,7 +631,7 @@
 
                 subjectWrapper.classList.add("hidden");
                 searchWrapper.className = "sm:col-span-10 relative";
-                searchInput.placeholder = "Search NMMS by Category (SAT1, MAT1) or Test Code (101, 102)...";
+                searchInput.placeholder = "Search NMMS by Test (FULL TEST 1), Category (SAT1, MAT1), or Code...";
 
                 renderNmmsSubPills();
 
@@ -659,17 +664,19 @@
 
         function renderNmmsSubPills() {
             const container = document.getElementById("subFilterPillGroup");
+            const uniqueTests = [...new Set(nmmsTestsData.map(i => i.testName.trim()).filter(Boolean))];
             const options = [
-                { val: "ALL", label: "All Full Tests" },
-                { val: "MAT", label: "MAT (Mental Ability)" },
-                { val: "SAT", label: "SAT (Scholastic)" }
+                { val: "ALL", label: "All Tests" },
+                ...uniqueTests.map(t => ({ val: t, label: t }))
             ];
+
             container.innerHTML = options.map(opt => {
-                const active = selectedNmmsCategory === opt.val;
+                const active = selectedNmmsTest === opt.val;
+                const escapedVal = opt.val.replace(/'/g, "\\'");
                 const cls = active
                     ? "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-emerald-700 text-white shadow-xs transition cursor-pointer"
                     : "px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
-                return `<button type="button" onclick="setNmmsCategoryFilter('${opt.val}')" class="${cls}">${opt.label}</button>`;
+                return `<button type="button" onclick="setNmmsTestFilter('${escapedVal}')" class="${cls}">${opt.label}</button>`;
             }).join("");
         }
 
@@ -679,8 +686,8 @@
             renderActiveTabTests();
         }
 
-        function setNmmsCategoryFilter(val) {
-            selectedNmmsCategory = val;
+        function setNmmsTestFilter(val) {
+            selectedNmmsTest = val;
             renderNmmsSubPills();
             renderActiveTabTests();
         }
@@ -824,15 +831,15 @@
 
             } else {
                 const filtered = nmmsTestsData.filter(item => {
-                    const catUpper = item.category.toUpperCase();
-                    const matchesCat =
-                        selectedNmmsCategory === "ALL" ||
-                        catUpper.startsWith(selectedNmmsCategory);
+                    const matchesTest =
+                        selectedNmmsTest === "ALL" ||
+                        item.testName.trim().toUpperCase() === selectedNmmsTest.toUpperCase();
                     const matchesSearch =
+                        item.testName.toLowerCase().includes(search) ||
                         item.category.toLowerCase().includes(search) ||
                         item.testCode.toLowerCase().includes(search) ||
                         `test ${item.sno}`.includes(search);
-                    return matchesCat && matchesSearch;
+                    return matchesTest && matchesSearch;
                 });
 
                 countEl.innerText = filtered.length;
@@ -848,6 +855,7 @@
                 filtered.forEach(item => {
                     const meta = getNmmsCategoryMeta(item.category);
                     const hasLink = item.mcqLink && /^https?:\/\//i.test(item.mcqLink.trim());
+                    const testBadgeLabel = item.testName || `Full Model Test #${item.sno}`;
 
                     grid.insertAdjacentHTML("beforeend", `
                         <article class="mt-card border-t-4 ${meta.border} shadow-sm">
@@ -872,7 +880,7 @@
 
                                 <div>
                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-bold ${meta.badge}">
-                                        <i class="fa-solid ${meta.icon}"></i> Full Model Test #${item.sno}
+                                        <i class="fa-solid ${meta.icon}"></i> ${testBadgeLabel}
                                     </span>
                                 </div>
                             </div>
@@ -901,7 +909,7 @@
                 document.getElementById("subjectFilter").value = "ALL";
                 renderTntetSubPills();
             } else {
-                selectedNmmsCategory = "ALL";
+                selectedNmmsTest = "ALL";
                 renderNmmsSubPills();
             }
             renderActiveTabTests();
