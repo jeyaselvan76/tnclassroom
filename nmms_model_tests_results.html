@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMMS Result Lookup | www.tnclassroom.com</title>
+    <meta name="description" content="Check NMMS Model Test results (MAT & SAT) by EMIS ID, Mobile Number, or School UDISE Code on TN Classroom.">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .topbar a {
+            text-decoration: none;
+            color: #0f766e;
+            font-weight: 900;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .wrap {
+            max-width: 68rem;
+            margin: 0 auto;
+            padding: 1.25rem 1rem 3rem;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+            color: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .hero h1 { margin: 0; font-size: 1.35rem; font-weight: 900; }
+        .hero p { margin: 0.35rem 0 0; font-size: 0.8rem; color: #cbd5e1; }
+        .status-pill {
+            display: inline-block;
+            margin-top: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.14);
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #5eead4;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            padding: 1.25rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+            margin-bottom: 1.25rem;
+        }
+        .search-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+        @media (min-width: 640px) {
+            .search-row { grid-template-columns: 1fr auto auto auto; }
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background: #f8fafc;
+            color: #0f172a;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #0f766e;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+        }
+        .btn {
+            border: none;
+            border-radius: 0.75rem;
+            padding: 0.8rem 1.25rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+        }
+        .btn-primary { background: #0f766e; color: #ffffff; }
+        .btn-primary:hover { background: #115e59; }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .btn-secondary:hover { background: #cbd5e1; }
+        .btn-export { background: #047857; color: #ffffff; }
+        .btn-export:hover { background: #065f46; }
+        .btn-export:disabled { opacity: 0.5; cursor: not-allowed; }
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.9rem;
+        }
+        .pill {
+            border: 1px solid #cbd5e1;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .pill.active {
+            background: #0f766e;
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+        @media (min-width: 640px) {
+            .summary-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .metric {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.9rem;
+            text-align: center;
+        }
+        .metric .lbl { font-size: 0.65rem; font-weight: 800; color: #64748b; text-transform: uppercase; }
+        .metric .val { font-size: 1.35rem; font-weight: 900; color: #0f172a; margin-top: 0.15rem; }
+        .metric.teal .val { color: #0f766e; }
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: #ffffff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            text-align: left;
+        }
+        thead tr {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        th, td { padding: 0.7rem 0.8rem; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+        tbody tr:hover { background: #f8fafc; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 800;
+        }
+        .badge-mat { background: #f3e8ff; color: #6b21a8; }
+        .badge-sat { background: #d1fae5; color: #065f46; }
+        .badge-fast { background: #fef3c7; color: #92400e; margin-left: 0.3rem; }
+        .empty {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #64748b;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .hidden { display: none !important; }
+        footer {
+            text-align: center;
+            font-size: 0.72rem;
+            color: #64748b;
+            padding: 1.5rem 1rem;
+        }
+        @media print {
+            .topbar, .card, footer, .btn { display: none !important; }
+            body { background: #ffffff; }
+            .wrap { max-width: 100%; padding: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <a href="/">← www.tnclassroom.com</a>
+    </div>
+
+    <main class="wrap">
+        <section class="hero">
+            <h1>NMMS Model Test Result Lookup</h1>
+            <p>Enter a <strong>10-digit EMIS ID / Mobile Number</strong> or an <strong>11-digit School UDISE Code</strong> to view MAT &amp; SAT scores.</p>
+            <span id="syncStatus" class="status-pill">Loading live results...</span>
+        </section>
+
+        <section class="card">
+            <div class="search-row">
+                <input type="text" id="lookupInput" inputmode="numeric" maxlength="11"
+                       oninput="this.value = this.value.replace(/\D/g, '')"
+                       onkeydown="if(event.key==='Enter') runLookup()"
+                       placeholder="Enter EMIS ID / Mobile (10 digits) or UDISE (11 digits)">
+                <button class="btn btn-primary" onclick="runLookup()">Search Results</button>
+                <button class="btn btn-secondary" onclick="clearLookup()">Clear</button>
+                <button id="exportCsvBtn" class="btn btn-export" onclick="exportResultsCsv()" disabled>Export CSV</button>
+            </div>
+            <div class="pills">
+                <button class="pill active" id="pill-ALL" onclick="setTestFilter('ALL')">All Tests</button>
+                <button class="pill" id="pill-MAT" onclick="setTestFilter('MAT')">MAT (101)</button>
+                <button class="pill" id="pill-SAT" onclick="setTestFilter('SAT')">SAT (102)</button>
+                <button class="pill" style="margin-left:auto;" onclick="window.print()">Print / Save PDF</button>
+            </div>
+        </section>
+
+        <section id="summaryStrip" class="summary-grid hidden">
+            <div class="metric"><div class="lbl">Attempts Found</div><div class="val" id="sumCount">0</div></div>
+            <div class="metric teal"><div class="lbl">Best Score</div><div class="val" id="sumBest">0/90</div></div>
+            <div class="metric"><div class="lbl">Average %</div><div class="val" id="sumAvg">0%</div></div>
+            <div class="metric"><div class="lbl">Students / Entries</div><div class="val" id="sumStudents">0</div></div>
+        </section>
+
+        <section class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Test</th>
+                        <th>Student Name</th>
+                        <th>EMIS / Mobile</th>
+                        <th>UDISE Code</th>
+                        <th>Att</th>
+                        <th>Score</th>
+                        <th>%</th>
+                        <th>Time Taken</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                    <tr><td colspan="10" class="empty">Enter an EMIS ID, Mobile Number, or UDISE Code above and click Search Results.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>&copy; 2026 www.tnclassroom.com — NMMS Model Tests Result Portal</footer>
+
+    <script>
+        const SHEET_ID = "186xXoYm4ljo4BS8j3-z4IkRurCYJEODuRvePcBgJ1fw";
+        const TABS = [
+            { name: "NMMS_MAT_FULL_TEST_101", short: "MAT" },
+            { name: "NMMS_SAT_FULL_TEST_102", short: "SAT" }
+        ];
+
+        let allRows = [];
+        let loadedCount = 0;
+        let activeFilter = "ALL";
+        let lastQuery = "";
+        let lastMatches = [];
+
+        function cellStr(c, idx) {
+            if (!c || !c[idx]) return "";
+            if (c[idx].f !== undefined && c[idx].f !== null && String(c[idx].f).trim() !== "") {
+                return String(c[idx].f).trim();
+            }
+            if (c[idx].v !== undefined && c[idx].v !== null) {
+                return String(c[idx].v).trim();
+            }
+            return "";
+        }
+
+        function parseTimeToSeconds(str) {
+            if (!str) return 9999;
+            const m = str.match(/(\d+)\s*m/);
+            const s = str.match(/(\d+)\s*s/);
+            return (m ? parseInt(m[1], 10) * 60 : 0) + (s ? parseInt(s[1], 10) : 0);
+        }
+
+        function loadTab(tabInfo, callbackName) {
+            window[callbackName] = function(resp) {
+                if (resp && resp.table && Array.isArray(resp.table.rows)) {
+                    const parsed = resp.table.rows.map(r => {
+                        const c = r.c || [];
+                        return {
+                            sno: cellStr(c, 0),
+                            name: cellStr(c, 1),
+                            emis: cellStr(c, 2).replace(/\D/g, ""),
+                            udise: cellStr(c, 3).replace(/\D/g, ""),
+                            district: cellStr(c, 4),
+                            quizId: cellStr(c, 5) || tabInfo.name,
+                            testType: tabInfo.short,
+                            attempt: cellStr(c, 6) || "1",
+                            score: Number(cellStr(c, 7) || 0),
+                            total: Number(cellStr(c, 8) || 90),
+                            pct: Number(cellStr(c, 9) || 0),
+                            timeStr: cellStr(c, 10),
+                            timeSec: parseTimeToSeconds(cellStr(c, 10)),
+                            timestamp: cellStr(c, 11)
+                        };
+                    }).filter(x => x.name && x.name.toLowerCase() !== "student name");
+
+                    allRows = allRows.concat(parsed);
+                }
+                loadedCount++;
+                const status = document.getElementById("syncStatus");
+                if (loadedCount === TABS.length) {
+                    status.innerText = `Live: ${allRows.length} records loaded`;
+                    if (lastQuery) renderResults();
+                } else {
+                    status.innerText = `Loading (${loadedCount}/${TABS.length})...`;
+                }
+            };
+
+            const script = document.createElement("script");
+            script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(tabInfo.name)}&tqx=responseHandler:${callbackName}&_t=${Date.now()}`;
+            script.onerror = function() {
+                document.getElementById("syncStatus").innerText = "Error loading sheet (check sharing settings)";
+            };
+            document.body.appendChild(script);
+        }
+
+        function setTestFilter(val) {
+            activeFilter = val;
+            ["ALL", "MAT", "SAT"].forEach(k => {
+                document.getElementById("pill-" + k).classList.toggle("active", k === val);
+            });
+            if (lastQuery) renderResults();
+        }
+
+        function runLookup() {
+            const q = document.getElementById("lookupInput").value.trim();
+            if (q.length < 10) {
+                return alert("Please enter a valid 10-digit EMIS/Mobile Number or 11-digit UDISE Code.");
+            }
+            lastQuery = q;
+            renderResults();
+        }
+
+        function clearLookup() {
+            document.getElementById("lookupInput").value = "";
+            lastQuery = "";
+            lastMatches = [];
+            document.getElementById("exportCsvBtn").disabled = true;
+            document.getElementById("summaryStrip").classList.add("hidden");
+            document.getElementById("resultsBody").innerHTML =
+                `<tr><td colspan="10" class="empty">Enter an EMIS ID, Mobile Number, or UDISE Code above and click Search Results.</td></tr>`;
+        }
+
+        function escapeHTML(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderResults() {
+            const body = document.getElementById("resultsBody");
+            const strip = document.getElementById("summaryStrip");
+
+            const matches = allRows.filter(r => {
+                const matchId = r.emis === lastQuery || r.udise === lastQuery;
+                const matchTab = activeFilter === "ALL" || r.testType === activeFilter;
+                return matchId && matchTab;
+            }).sort((a, b) => b.score - a.score);
+
+            lastMatches = matches;
+            document.getElementById("exportCsvBtn").disabled = (matches.length === 0);
+
+            if (matches.length === 0) {
+                strip.classList.add("hidden");
+                body.innerHTML = `<tr><td colspan="10" class="empty">No results found for <strong class="mono">${escapeHTML(lastQuery)}</strong>. Check the number and try again.</td></tr>`;
+                return;
+            }
+
+            const best = matches[0];
+            const avg = matches.reduce((s, r) => s + r.pct, 0) / matches.length;
+            const uniqueStudents = new Set(matches.map(r => r.emis + "|" + r.name.toLowerCase())).size;
+
+            document.getElementById("sumCount").innerText = matches.length;
+            document.getElementById("sumBest").innerText = `${best.score}/${best.total}`;
+            document.getElementById("sumAvg").innerText = `${avg.toFixed(1)}%`;
+            document.getElementById("sumStudents").innerText = uniqueStudents;
+            strip.classList.remove("hidden");
+
+            body.innerHTML = matches.map((r, i) => {
+                const tabBadge = r.testType === "MAT"
+                    ? `<span class="badge badge-mat">MAT</span>`
+                    : `<span class="badge badge-sat">SAT</span>`;
+                const fastBadge = r.timeSec < 120
+                    ? `<span class="badge badge-fast" title="Completed in under 2 minutes">Fast</span>`
+                    : "";
+                return `
+                    <tr>
+                        <td class="mono">${i + 1}</td>
+                        <td>${tabBadge}</td>
+                        <td style="font-weight:700;">${escapeHTML(r.name)}</td>
+                        <td class="mono">${escapeHTML(r.emis)}</td>
+                        <td class="mono">${escapeHTML(r.udise || "—")}</td>
+                        <td class="mono">${escapeHTML(r.attempt)}</td>
+                        <td style="font-weight:900;color:#0f766e;">${r.score}/${r.total}</td>
+                        <td class="mono">${r.pct.toFixed(1)}%</td>
+                        <td class="mono">${escapeHTML(r.timeStr)}${fastBadge}</td>
+                        <td class="mono" style="color:#64748b;font-size:0.72rem;">${escapeHTML(r.timestamp)}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function exportResultsCsv() {
+            if (!lastMatches || lastMatches.length === 0) {
+                return alert("No results to export. Search an EMIS ID or UDISE code first.");
+            }
+
+            const headers = [
+                "SNo", "Test", "Student Name", "EMIS / Mobile",
+                "UDISE Code", "District", "Quiz ID", "Attempt",
+                "Score", "Total", "Percentage", "Time Taken", "Timestamp"
+            ];
+
+            const rows = [headers.join(",")];
+            lastMatches.forEach((r, i) => {
+                rows.push([
+                    i + 1,
+                    r.testType,
+                    `"${String(r.name || "").replace(/"/g, '""')}"`,
+                    `="${r.emis}"`,
+                    r.udise ? `="${r.udise}"` : "",
+                    `"${String(r.district || "").replace(/"/g, '""')}"`,
+                    `"${r.quizId}"`,
+                    r.attempt,
+                    r.score,
+                    r.total,
+                    r.pct.toFixed(2),
+                    `"${String(r.timeStr || "").replace(/"/g, '""')}"`,
+                    `"${String(r.timestamp || "").replace(/"/g, '""')}"`
+                ].join(","));
+            });
+
+            const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `NMMS_Results_${lastQuery}_${activeFilter}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        TABS.forEach((t, idx) => loadTab(t, "handleNmmsReportTab_" + idx));
+    </script>
+</body>
+</html>
