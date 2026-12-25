@@ -284,7 +284,7 @@
       flex: 1;
       overflow: auto;
       display: flex;
-      justify-content: center;
+      justify-content: safe center;
       align-items: flex-start;
       padding: 24px;
       position: relative;
@@ -308,6 +308,42 @@
       left: 0;
       cursor: crosshair;
       touch-action: none;
+    }
+
+    /* Continuous Scroll View */
+    #continuous-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: 0 auto;
+      height: max-content;
+    }
+
+    .page-wrap {
+      position: relative;
+      flex-shrink: 0;
+      background: white;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .page-wrap canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .page-wrap .page-draw {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Scroll (hand) tool: drag to move instead of draw */
+    #stage.hand-mode #draw-canvas,
+    #stage.hand-mode .page-draw {
+      cursor: grab;
     }
 
     /* Empty State */
@@ -366,6 +402,9 @@
       <button id="tool-eraser" onclick="setTool('eraser')" title="Eraser">
         <i data-lucide="eraser" width="16"></i> Eraser
       </button>
+      <button id="tool-hand" onclick="setTool('hand')" title="Drag to scroll (no drawing)">
+        <i data-lucide="hand" width="16"></i> Scroll
+      </button>
 
       <div class="divider"></div>
 
@@ -387,6 +426,10 @@
     <div class="tool-group">
       <!-- PDF Controls -->
       <div id="pdf-controls" class="tool-group" style="display: none;">
+        <button id="view-mode-btn" onclick="toggleViewMode()" title="Continuous Scroll View (C)">
+          <i data-lucide="scroll-text" width="16"></i> Continuous
+        </button>
+        <div class="divider"></div>
         <button onclick="changePage(-1)" id="prev-page" title="Previous Page (Left Arrow)">
           <i data-lucide="chevron-left" width="16"></i>
         </button>
@@ -457,6 +500,7 @@
       <canvas id="pdf-canvas"></canvas>
       <canvas id="draw-canvas"></canvas>
     </div>
+    <div id="continuous-view"></div>
     <canvas id="composite-canvas" width="1280" height="720" style="display:none;"></canvas>
   </div>
 
@@ -474,6 +518,14 @@
     let currentColor = '#ef4444';
     let isDrawing = false;
     let currentStroke = null;
+    let panStart = null;
+
+    // View State
+    let continuousMode = false;
+    let renderToken = 0;       // cancels out-of-date async renders
+    let pageObserver = null;
+    let singleRenderTask = null;
+    let shownTabId = null;     // tab whose continuous pages are on screen
 
     // Composite Recorder State
     let mediaRecorder = null;
@@ -493,6 +545,8 @@
     const compositeCtx = compositeCanvas.getContext('2d');
     const canvasWrapper = document.getElementById('canvas-wrapper');
     const emptyState = document.getElementById('empty-state');
+    const stage = document.getElementById('stage');
+    const continuousView = document.getElementById('continuous-view');
 
     lucide.createIcons();
 
@@ -514,6 +568,11 @@
       compositeCtx.fillStyle = '#101012';
       compositeCtx.fillRect(0, 0, cw, ch);
 
+      if (isContinuousActive()) {
+        drawContinuousFrame(cw, ch);
+        return;
+      }
+
       if (pdfCanvas.width > 0 && pdfCanvas.height > 0) {
         const scale = Math.min(cw / pdfCanvas.width, ch / pdfCanvas.height);
         const dw = Math.round(pdfCanvas.width * scale);
@@ -524,6 +583,40 @@
         compositeCtx.drawImage(pdfCanvas, dx, dy, dw, dh);
         compositeCtx.drawImage(drawCanvas, dx, dy, dw, dh);
       }
+    }
+
+    // Record the pages exactly as they are scrolled on screen
+    function drawContinuousFrame(cw, ch) {
+      const view = stage.getBoundingClientRect();
+      const content = continuousView.getBoundingClientRect();
+      const left = Math.max(view.left, content.left);
+      const width = Math.min(view.left + stage.clientWidth, content.right) - left;
+      const height = stage.clientHeight;
+      if (width <= 0 || height <= 0) return;
+
+      const scale = Math.min(cw / width, ch / height);
+      const ox = (cw - width * scale) / 2;
+      const oy = (ch - height * scale) / 2;
+
+      compositeCtx.save();
+      compositeCtx.beginPath();
+      compositeCtx.rect(ox, oy, width * scale, height * scale);
+      compositeCtx.clip();
+
+      for (const wrap of continuousView.children) {
+        const r = wrap.getBoundingClientRect();
+        if (r.bottom < view.top || r.top > view.top + height) continue;
+        const x = ox + (r.left - left) * scale;
+        const y = oy + (r.top - view.top) * scale;
+        const w = r.width * scale;
+        const h = r.height * scale;
+        compositeCtx.fillStyle = '#ffffff';
+        compositeCtx.fillRect(x, y, w, h);
+        for (const canvas of wrap.children) {
+          if (canvas.width && canvas.height) compositeCtx.drawImage(canvas, x, y, w, h);
+        }
+      }
+      compositeCtx.restore();
     }
 
     function updateRecTimer() {
@@ -754,6 +847,7 @@
 
     // Switch Active Tab
     function switchTab(id) {
+      rememberPosition();
       activeTabId = id;
       renderTabs();
       renderActiveContent();
@@ -762,6 +856,7 @@
     // Close Tab
     function closeTab(e, id) {
       e.stopPropagation();
+      rememberPosition();
       const idx = tabs.findIndex(t => t.id === id);
       tabs.splice(idx, 1);
       if (activeTabId === id) {
@@ -792,9 +887,39 @@
     }
 
     // Render Current Tab Stage
+    function getActiveTab() {
+      return tabs.find(t => t.id === activeTabId);
+    }
+
+    function isContinuousActive() {
+      return continuousMode && getActiveTab()?.type === 'pdf';
+    }
+
+    function updatePdfControls(tab) {
+      document.getElementById('page-num').textContent = `${tab.currentPage} / ${tab.totalPages}`;
+      document.getElementById('zoom-level').textContent = `${Math.round((tab.scale / 1.3) * 100)}%`;
+      document.getElementById('prev-page').disabled = tab.currentPage <= 1;
+      document.getElementById('next-page').disabled = tab.currentPage >= tab.totalPages;
+      document.getElementById('view-mode-btn').classList.toggle('active', continuousMode);
+    }
+
+    function teardownContinuous() {
+      if (pageObserver) pageObserver.disconnect();
+      pageObserver = null;
+      continuousView.innerHTML = '';
+      continuousView.style.display = 'none';
+      shownTabId = null;
+    }
+
     async function renderActiveContent() {
-      const tab = tabs.find(t => t.id === activeTabId);
+      const token = ++renderToken;
+      const tab = getActiveTab();
       const pdfControls = document.getElementById('pdf-controls');
+
+      teardownContinuous();
+      if (singleRenderTask) singleRenderTask.cancel();
+      isDrawing = false;
+      currentStroke = null;
 
       if (!tab) {
         canvasWrapper.style.display = 'none';
@@ -804,27 +929,37 @@
       }
 
       emptyState.style.display = 'none';
-      canvasWrapper.style.display = 'block';
 
       if (tab.type === 'pdf') {
         pdfControls.style.display = 'flex';
-        document.getElementById('page-num').textContent = `${tab.currentPage} / ${tab.totalPages}`;
-        document.getElementById('zoom-level').textContent = `${Math.round((tab.scale / 1.3) * 100)}%`;
-        document.getElementById('prev-page').disabled = tab.currentPage <= 1;
-        document.getElementById('next-page').disabled = tab.currentPage >= tab.totalPages;
+        updatePdfControls(tab);
 
+        if (continuousMode) {
+          canvasWrapper.style.display = 'none';
+          await renderContinuous(tab, token);
+          return;
+        }
+
+        canvasWrapper.style.display = 'block';
         const page = await tab.pdfDoc.getPage(tab.currentPage);
+        if (token !== renderToken) return;
         const viewport = page.getViewport({ scale: tab.scale });
 
         pdfCanvas.width = viewport.width;
         pdfCanvas.height = viewport.height;
         drawCanvas.width = viewport.width;
         drawCanvas.height = viewport.height;
-
-        await page.render({ canvasContext: pdfCtx, viewport }).promise;
         redrawAnnotations();
+
+        singleRenderTask = page.render({ canvasContext: pdfCtx, viewport });
+        try {
+          await singleRenderTask.promise;
+        } catch (err) {
+          if (err.name !== 'RenderingCancelledException') throw err;
+        }
       } else {
         pdfControls.style.display = 'none';
+        canvasWrapper.style.display = 'block';
         pdfCanvas.width = tab.width;
         pdfCanvas.height = tab.height;
         drawCanvas.width = tab.width;
@@ -836,6 +971,124 @@
       }
     }
 
+    // Build one placeholder per page; pages are drawn only when near the screen
+    async function renderContinuous(tab, token) {
+      const pages = [];
+      for (let n = 1; n <= tab.totalPages; n++) {
+        pages.push(await tab.pdfDoc.getPage(n));
+        if (token !== renderToken) return;
+      }
+
+      pages.forEach((page, i) => {
+        const viewport = page.getViewport({ scale: tab.scale });
+        const wrap = document.createElement('div');
+        wrap.className = 'page-wrap';
+        wrap.dataset.page = i + 1;
+        wrap.style.width = `${Math.floor(viewport.width)}px`;
+        wrap.style.height = `${Math.floor(viewport.height)}px`;
+
+        const base = document.createElement('canvas');
+        const draw = document.createElement('canvas');
+        draw.className = 'page-draw';
+        base.width = base.height = draw.width = draw.height = 0;
+        wrap.append(base, draw);
+        attachDrawing(draw, () => i + 1);
+        continuousView.appendChild(wrap);
+      });
+
+      continuousView.style.display = 'flex';
+      shownTabId = tab.id;
+      restorePosition(tab);
+
+      pageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const wrap = entry.target;
+          const n = Number(wrap.dataset.page);
+          if (entry.isIntersecting) mountPage(wrap, pages[n - 1], tab);
+          else unmountPage(wrap);
+        });
+      }, { root: stage, rootMargin: '600px 0px' });
+      [...continuousView.children].forEach(wrap => pageObserver.observe(wrap));
+    }
+
+    function mountPage(wrap, page, tab) {
+      const [base, draw] = wrap.children;
+      if (base.width) return;
+      const viewport = page.getViewport({ scale: tab.scale });
+      base.width = draw.width = viewport.width;
+      base.height = draw.height = viewport.height;
+      drawStrokes(draw, tab.annotations[wrap.dataset.page]);
+      wrap.renderTask = page.render({ canvasContext: base.getContext('2d'), viewport });
+      wrap.renderTask.promise.catch(err => {
+        if (err.name !== 'RenderingCancelledException') console.error(err);
+      });
+    }
+
+    // Free memory for pages far from the screen (matters for long PDFs)
+    function unmountPage(wrap) {
+      const [base, draw] = wrap.children;
+      if (!base.width) return;
+      wrap.renderTask?.cancel();
+      base.width = base.height = draw.width = draw.height = 0;
+    }
+
+    // Remember where the reader is as page number + fraction of that page
+    function rememberPosition() {
+      const tab = getActiveTab();
+      if (!tab || tab.id !== shownTabId) return;
+      const top = stage.getBoundingClientRect().top;
+      for (const wrap of continuousView.children) {
+        const r = wrap.getBoundingClientRect();
+        if (r.bottom > top) {
+          tab.position = { page: Number(wrap.dataset.page), offset: (top - r.top) / r.height };
+          return;
+        }
+      }
+    }
+
+    function restorePosition(tab) {
+      const pos = tab.position || { page: tab.currentPage, offset: 0 };
+      tab.currentPage = pos.page;
+      scrollToPage(pos.page, pos.offset);
+      updatePdfControls(tab);
+    }
+
+    function scrollToPage(n, offset = 0) {
+      const wrap = continuousView.children[n - 1];
+      if (!wrap) return;
+      stage.scrollTop += wrap.getBoundingClientRect().top - stage.getBoundingClientRect().top
+        + offset * wrap.offsetHeight - (offset ? 0 : 12);
+    }
+
+    // Keep the page number in step with scrolling
+    stage.addEventListener('scroll', () => {
+      const tab = getActiveTab();
+      if (!tab || tab.id !== shownTabId) return;
+      const view = stage.getBoundingClientRect();
+      let best = tab.currentPage;
+      let bestVisible = 0;
+      for (const wrap of continuousView.children) {
+        const r = wrap.getBoundingClientRect();
+        const visible = Math.min(r.bottom, view.bottom) - Math.max(r.top, view.top);
+        if (visible > bestVisible) {
+          bestVisible = visible;
+          best = Number(wrap.dataset.page);
+        }
+      }
+      tab.currentPage = best;
+      updatePdfControls(tab);
+    });
+
+    function toggleViewMode() {
+      if (getActiveTab()?.type !== 'pdf') return;
+      rememberPosition();
+      continuousMode = !continuousMode;
+      const tab = getActiveTab();
+      if (continuousMode) tab.position = { page: tab.currentPage, offset: 0 };
+      stage.scrollTop = 0;
+      renderActiveContent();
+    }
+
     // PDF Navigation & Zoom
     function changePage(delta) {
       const tab = tabs.find(t => t.id === activeTabId);
@@ -843,13 +1096,19 @@
       const newPage = tab.currentPage + delta;
       if (newPage >= 1 && newPage <= tab.totalPages) {
         tab.currentPage = newPage;
-        renderActiveContent();
+        if (continuousMode) {
+          scrollToPage(newPage);
+          updatePdfControls(tab);
+        } else {
+          renderActiveContent();
+        }
       }
     }
 
     function changeZoom(delta) {
       const tab = tabs.find(t => t.id === activeTabId);
       if (!tab || tab.type !== 'pdf') return;
+      rememberPosition();
       tab.scale = Math.min(3.0, Math.max(0.5, +(tab.scale + delta).toFixed(2)));
       renderActiveContent();
     }
@@ -859,115 +1118,152 @@
       currentTool = tool;
       document.querySelectorAll('#toolbar button[id^="tool-"]').forEach(btn => btn.classList.remove('active'));
       document.getElementById(`tool-${tool}`).classList.add('active');
+      stage.classList.toggle('hand-mode', tool === 'hand');
     }
 
     function setColor(color, swatchEl) {
       currentColor = color;
       document.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
       if (swatchEl) swatchEl.classList.add('active');
-      if (currentTool === 'eraser') setTool('pen');
+      if (currentTool === 'eraser' || currentTool === 'hand') setTool('pen');
     }
 
     // Vector-Based Drawing Engine
-    function getNormalizedCoords(e) {
-      const rect = drawCanvas.getBoundingClientRect();
+    function getNormalizedCoords(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
       return {
         x: (e.clientX - rect.left) / rect.width,
         y: (e.clientY - rect.top) / rect.height
       };
     }
 
-    drawCanvas.addEventListener('pointerdown', (e) => {
-      const tab = tabs.find(t => t.id === activeTabId);
-      if (!tab) return;
-      isDrawing = true;
-      drawCanvas.setPointerCapture(e.pointerId);
+    function attachDrawing(canvas, getPageKey) {
+      canvas.addEventListener('pointerdown', (e) => {
+        const tab = getActiveTab();
+        if (!tab || e.button !== 0) return;
+        canvas.setPointerCapture(e.pointerId);
 
-      const pageKey = tab.type === 'pdf' ? tab.currentPage : 1;
-      if (!tab.annotations[pageKey]) tab.annotations[pageKey] = [];
+        if (currentTool === 'hand') {
+          panStart = { x: e.clientX, y: e.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+          return;
+        }
 
-      const size = parseInt(document.getElementById('stroke-size').value, 10);
-      currentStroke = {
-        tool: currentTool,
-        color: currentColor,
-        sizeRatio: size / drawCanvas.width,
-        points: [getNormalizedCoords(e)]
+        isDrawing = true;
+        const pageKey = getPageKey();
+        if (!tab.annotations[pageKey]) tab.annotations[pageKey] = [];
+
+        const size = parseInt(document.getElementById('stroke-size').value, 10);
+        currentStroke = {
+          tool: currentTool,
+          color: currentColor,
+          sizeRatio: size / canvas.width,
+          points: [getNormalizedCoords(e, canvas)]
+        };
+        tab.annotations[pageKey].push(currentStroke);
+        (tab.history ||= []).push(pageKey);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (panStart) {
+          stage.scrollLeft = panStart.left - (e.clientX - panStart.x);
+          stage.scrollTop = panStart.top - (e.clientY - panStart.y);
+          return;
+        }
+        if (!isDrawing || !currentStroke) return;
+        currentStroke.points.push(getNormalizedCoords(e, canvas));
+        drawStrokes(canvas, getActiveTab().annotations[getPageKey()]);
+      });
+
+      const finish = () => {
+        isDrawing = false;
+        currentStroke = null;
+        panStart = null;
       };
-      tab.annotations[pageKey].push(currentStroke);
+      canvas.addEventListener('pointerup', finish);
+      canvas.addEventListener('pointercancel', finish);
+    }
+
+    attachDrawing(drawCanvas, () => {
+      const tab = getActiveTab();
+      return tab.type === 'pdf' ? tab.currentPage : 1;
     });
 
-    drawCanvas.addEventListener('pointermove', (e) => {
-      if (!isDrawing || !currentStroke) return;
-      currentStroke.points.push(getNormalizedCoords(e));
-      redrawAnnotations();
-    });
-
-    drawCanvas.addEventListener('pointerup', () => {
-      isDrawing = false;
-      currentStroke = null;
-    });
-
-    function redrawAnnotations() {
-      const tab = tabs.find(t => t.id === activeTabId);
-      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
-      if (!tab) return;
-
-      const pageKey = tab.type === 'pdf' ? tab.currentPage : 1;
-      const strokes = tab.annotations[pageKey] || [];
+    function drawStrokes(canvas, strokes = []) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       strokes.forEach(stroke => {
         if (stroke.points.length === 0) return;
-        drawCtx.save();
-        drawCtx.lineCap = 'round';
-        drawCtx.lineJoin = 'round';
-        drawCtx.lineWidth = Math.max(1, stroke.sizeRatio * drawCanvas.width);
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(1, stroke.sizeRatio * canvas.width);
 
         if (stroke.tool === 'eraser') {
-          drawCtx.globalCompositeOperation = 'destination-out';
-          drawCtx.lineWidth *= 3;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineWidth *= 3;
         } else if (stroke.tool === 'highlighter') {
-          drawCtx.globalAlpha = 0.35;
-          drawCtx.strokeStyle = stroke.color;
-          drawCtx.lineWidth *= 3.5;
+          ctx.globalAlpha = 0.35;
+          ctx.strokeStyle = stroke.color;
+          ctx.lineWidth *= 3.5;
         } else {
-          drawCtx.strokeStyle = stroke.color;
+          ctx.strokeStyle = stroke.color;
         }
 
-        drawCtx.beginPath();
-        const startX = stroke.points[0].x * drawCanvas.width;
-        const startY = stroke.points[0].y * drawCanvas.height;
-        drawCtx.moveTo(startX, startY);
-
+        ctx.beginPath();
+        ctx.moveTo(stroke.points[0].x * canvas.width, stroke.points[0].y * canvas.height);
         for (let i = 1; i < stroke.points.length; i++) {
-          drawCtx.lineTo(stroke.points[i].x * drawCanvas.width, stroke.points[i].y * drawCanvas.height);
+          ctx.lineTo(stroke.points[i].x * canvas.width, stroke.points[i].y * canvas.height);
         }
-        drawCtx.stroke();
-        drawCtx.restore();
+        ctx.stroke();
+        ctx.restore();
       });
     }
 
-    function undoStroke() {
-      const tab = tabs.find(t => t.id === activeTabId);
+    // Redraw one page's annotations in whichever view is showing
+    function redrawAnnotations(pageKey) {
+      const tab = getActiveTab();
       if (!tab) return;
-      const pageKey = tab.type === 'pdf' ? tab.currentPage : 1;
-      if (tab.annotations[pageKey]?.length) {
-        tab.annotations[pageKey].pop();
-        redrawAnnotations();
+      const key = pageKey ?? (tab.type === 'pdf' ? tab.currentPage : 1);
+
+      if (isContinuousActive()) {
+        const draw = continuousView.children[key - 1]?.children[1];
+        if (draw?.width) drawStrokes(draw, tab.annotations[key]);
+      } else {
+        drawStrokes(drawCanvas, tab.annotations[key]);
+      }
+    }
+
+    function undoStroke() {
+      const tab = getActiveTab();
+      if (!tab) return;
+      const history = tab.history || [];
+      let key = tab.type === 'pdf' ? tab.currentPage : 1;
+      // Continuous view: undo the latest stroke, whichever page it is on
+      if (isContinuousActive()) key = history[history.length - 1];
+      if (tab.annotations[key]?.length) {
+        tab.annotations[key].pop();
+        history.splice(history.lastIndexOf(key), 1);
+        redrawAnnotations(key);
       }
     }
 
     function clearCurrentBoard() {
-      const tab = tabs.find(t => t.id === activeTabId);
+      const tab = getActiveTab();
       if (!tab) return;
       const pageKey = tab.type === 'pdf' ? tab.currentPage : 1;
       tab.annotations[pageKey] = [];
-      redrawAnnotations();
+      tab.history = (tab.history || []).filter(k => k !== pageKey);
+      redrawAnnotations(pageKey);
     }
 
     // Keyboard Shortcuts
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') changePage(1);
       if (e.key === 'ArrowLeft') changePage(-1);
+      if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        toggleViewMode();
+      }
       if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         toggleFullscreen();
       }
