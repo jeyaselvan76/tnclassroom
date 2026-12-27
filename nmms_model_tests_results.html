@@ -220,12 +220,14 @@
                 <button class="btn btn-secondary" onclick="clearLookup()">Clear</button>
                 <button id="exportCsvBtn" class="btn btn-export" onclick="exportResultsCsv()" disabled>Export CSV</button>
             </div>
-            <div class="pills">
-                <button class="pill active" id="pill-ALL" onclick="setTestFilter('ALL')">All Tests</button>
-                <button class="pill" id="pill-MAT" onclick="setTestFilter('MAT')">MAT (101)</button>
-                <button class="pill" id="pill-SAT" onclick="setTestFilter('SAT')">SAT (102)</button>
-                <button class="pill" style="margin-left:auto;" onclick="window.print()">Print / Save PDF</button>
-            </div>
+           <div class="pills">
+    <button class="pill active" id="pill-ALL" onclick="setTestFilter('ALL')">All Tests</button>
+    <button class="pill" id="pill-MAT101" onclick="setTestFilter('MAT101')">MAT 1 (101)</button>
+    <button class="pill" id="pill-SAT102" onclick="setTestFilter('SAT102')">SAT 1 (102)</button>
+    <button class="pill" id="pill-MAT103" onclick="setTestFilter('MAT103')">MAT 2 (103)</button>
+    <button class="pill" id="pill-SAT104" onclick="setTestFilter('SAT104')">SAT 2 (104)</button>
+    <button class="pill" style="margin-left:auto;" onclick="window.print()">Print / Save PDF</button>
+</div>
         </section>
 
         <section id="summaryStrip" class="summary-grid hidden">
@@ -262,10 +264,12 @@
 
     <script>
         const SHEET_ID = "186xXoYm4ljo4BS8j3-z4IkRurCYJEODuRvePcBgJ1fw";
-        const TABS = [
-            { name: "NMMS_MAT_FULL_TEST_101", short: "MAT" },
-            { name: "NMMS_SAT_FULL_TEST_102", short: "SAT" }
-        ];
+       const TABS = [
+    { name: "NMMS_MAT_FULL_TEST_101", short: "MAT101" },
+    { name: "NMMS_SAT_FULL_TEST_102", short: "SAT102" },
+    { name: "NMMS_MAT_FULL_TEST_103", short: "MAT103" },
+    { name: "NMMS_SAT_FULL_TEST_104", short: "SAT104" }
+];
 
         let allRows = [];
         let loadedCount = 0;
@@ -335,12 +339,12 @@
         }
 
         function setTestFilter(val) {
-            activeFilter = val;
-            ["ALL", "MAT", "SAT"].forEach(k => {
-                document.getElementById("pill-" + k).classList.toggle("active", k === val);
-            });
-            if (lastQuery) renderResults();
-        }
+    activeFilter = val;
+    ["ALL", "MAT101", "SAT102", "MAT103", "SAT104"].forEach(k => {
+        document.getElementById("pill-" + k).classList.toggle("active", k === val);
+    });
+    if (lastQuery) renderResults();
+}
 
         function runLookup() {
             const q = document.getElementById("lookupInput").value.trim();
