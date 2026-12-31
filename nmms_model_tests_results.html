@@ -220,14 +220,16 @@
                 <button class="btn btn-secondary" onclick="clearLookup()">Clear</button>
                 <button id="exportCsvBtn" class="btn btn-export" onclick="exportResultsCsv()" disabled>Export CSV</button>
             </div>
-           <div class="pills">
-    <button class="pill active" id="pill-ALL" onclick="setTestFilter('ALL')">All Tests</button>
-    <button class="pill" id="pill-MAT101" onclick="setTestFilter('MAT101')">MAT 1 (101)</button>
-    <button class="pill" id="pill-SAT102" onclick="setTestFilter('SAT102')">SAT 1 (102)</button>
-    <button class="pill" id="pill-MAT103" onclick="setTestFilter('MAT103')">MAT 2 (103)</button>
-    <button class="pill" id="pill-SAT104" onclick="setTestFilter('SAT104')">SAT 2 (104)</button>
-    <button class="pill" style="margin-left:auto;" onclick="window.print()">Print / Save PDF</button>
-</div>
+            <div class="pills">
+                <button class="pill active" id="pill-ALL" onclick="setTestFilter('ALL')">All Tests</button>
+                <button class="pill" id="pill-MAT101" onclick="setTestFilter('MAT101')">MAT 1 (101)</button>
+                <button class="pill" id="pill-SAT102" onclick="setTestFilter('SAT102')">SAT 1 (102)</button>
+                <button class="pill" id="pill-MAT103" onclick="setTestFilter('MAT103')">MAT 2 (103)</button>
+                <button class="pill" id="pill-SAT104" onclick="setTestFilter('SAT104')">SAT 2 (104)</button>
+                <button class="pill" id="pill-MAT105" onclick="setTestFilter('MAT105')">MAT 3 (105)</button>
+                <button class="pill" id="pill-SAT106" onclick="setTestFilter('SAT106')">SAT 3 (106)</button>
+                <button class="pill" style="margin-left:auto;" onclick="window.print()">Print / Save PDF</button>
+            </div>
         </section>
 
         <section id="summaryStrip" class="summary-grid hidden">
@@ -264,12 +266,14 @@
 
     <script>
         const SHEET_ID = "186xXoYm4ljo4BS8j3-z4IkRurCYJEODuRvePcBgJ1fw";
-       const TABS = [
-    { name: "NMMS_MAT_FULL_TEST_101", short: "MAT101" },
-    { name: "NMMS_SAT_FULL_TEST_102", short: "SAT102" },
-    { name: "NMMS_MAT_FULL_TEST_103", short: "MAT103" },
-    { name: "NMMS_SAT_FULL_TEST_104", short: "SAT104" }
-];
+        const TABS = [
+            { name: "NMMS_MAT_FULL_TEST_101", short: "MAT101", group: "MAT" },
+            { name: "NMMS_SAT_FULL_TEST_102", short: "SAT102", group: "SAT" },
+            { name: "NMMS_MAT_FULL_TEST_103", short: "MAT103", group: "MAT" },
+            { name: "NMMS_SAT_FULL_TEST_104", short: "SAT104", group: "SAT" },
+            { name: "NMMS_MAT_FULL_TEST_105", short: "MAT105", group: "MAT" },
+            { name: "NMMS_SAT_FULL_TEST_106", short: "SAT106", group: "SAT" }
+        ];
 
         let allRows = [];
         let loadedCount = 0;
@@ -308,6 +312,7 @@
                             district: cellStr(c, 4),
                             quizId: cellStr(c, 5) || tabInfo.name,
                             testType: tabInfo.short,
+                            testGroup: tabInfo.group,
                             attempt: cellStr(c, 6) || "1",
                             score: Number(cellStr(c, 7) || 0),
                             total: Number(cellStr(c, 8) || 90),
@@ -339,12 +344,12 @@
         }
 
         function setTestFilter(val) {
-    activeFilter = val;
-    ["ALL", "MAT101", "SAT102", "MAT103", "SAT104"].forEach(k => {
-        document.getElementById("pill-" + k).classList.toggle("active", k === val);
-    });
-    if (lastQuery) renderResults();
-}
+            activeFilter = val;
+            ["ALL", "MAT101", "SAT102", "MAT103", "SAT104", "MAT105", "SAT106"].forEach(k => {
+                document.getElementById("pill-" + k).classList.toggle("active", k === val);
+            });
+            if (lastQuery) renderResults();
+        }
 
         function runLookup() {
             const q = document.getElementById("lookupInput").value.trim();
@@ -403,9 +408,9 @@
             strip.classList.remove("hidden");
 
             body.innerHTML = matches.map((r, i) => {
-                const tabBadge = r.testType === "MAT"
-                    ? `<span class="badge badge-mat">MAT</span>`
-                    : `<span class="badge badge-sat">SAT</span>`;
+                const tabBadge = r.testGroup === "MAT"
+                    ? `<span class="badge badge-mat">${escapeHTML(r.testType)}</span>`
+                    : `<span class="badge badge-sat">${escapeHTML(r.testType)}</span>`;
                 const fastBadge = r.timeSec < 120
                     ? `<span class="badge badge-fast" title="Completed in under 2 minutes">Fast</span>`
                     : "";
